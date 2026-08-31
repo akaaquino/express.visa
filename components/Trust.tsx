@@ -13,8 +13,12 @@ export default function Trust() {
 
         <Reveal className="mt-12">
           <div className="flex flex-col items-start gap-8 rounded-2xl border border-border bg-surface p-8 sm:flex-row sm:items-center">
-            <div className="flex h-28 w-28 shrink-0 items-center justify-center rounded-2xl border border-dashed border-border bg-bg text-center text-[12px] text-muted">
-              {trustProfile.photoPlaceholder}
+            <div className="h-28 w-28 shrink-0 overflow-hidden rounded-2xl border border-border bg-bg">
+              <img
+                src={trustProfile.photo}
+                alt={trustProfile.name}
+                className="h-full w-full object-cover object-center"
+              />
             </div>
 
             <div>

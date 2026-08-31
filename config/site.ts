@@ -18,7 +18,7 @@ export const siteConfig = {
 
   // Preço do produto de entrada (preenchimento do DS-160). Fixo — não é
   // "a partir de": esse é o valor cobrado pelo formulário.
-  price: "R$ 199,90",
+  price: "R$ 350,00",
 
   instagramUrl: "https://instagram.com/[INSTAGRAM]",
 
@@ -56,10 +56,10 @@ export const trackingConfig = {
 // placeholder até serem confirmados.
 // ---------------------------------------------------------------------------
 export const trustProfile = {
-  photoPlaceholder: "[INSERIR FOTO]",
-  name: "[NOME]",
-  role: "[CARGO]",
-  bio: "[EXPERIÊNCIA REAL]",
+  photo: "/images/anna-clara.png",
+  name: "Anna Clara Crispim Caldas",
+  role: "Especialista em Visto Americano • CEO Fundadora da VISTOGO",
+  bio: "Profissional com mais de 10 anos de experiência em assessoria de vistos para os Estados Unidos, com atuação voltada à análise documental, orientação de candidatos e preparação estratégica para processos consulares. Sua experiência internacional e conhecimento do processo norte-americano permitem um atendimento cuidadoso, claro e personalizado, com histórico de alta taxa de aprovação entre os clientes assessorados.",
   instagramHandle: "@annaclaracandrade",
   instagramUrl: "https://www.instagram.com/annaclaracandrade/",
 } as const;
@@ -124,7 +124,7 @@ export const activeHeroVariant: keyof typeof heroVariants = "A";
 export const whatsappMessages = {
   default: "Olá! Quero contratar o preenchimento do meu DS-160.",
   pricing:
-    "Olá! Vi o serviço de preenchimento do DS-160 por R$ 199,90 e gostaria de contratar.",
+    "Olá! Vi o serviço de preenchimento do DS-160 por R$ 350,00 e gostaria de contratar.",
   family:
     "Olá! Gostaria de saber como funciona o preenchimento de DS-160 para minha família.",
   advisory:

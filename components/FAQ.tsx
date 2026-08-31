@@ -14,7 +14,7 @@ const faqs = [
   {
     question: "Quanto custa?",
     answer:
-      "R$ 199,90 por formulário, pagamento único. O valor não inclui assessoria completa, agendamento ou preparação para entrevista.",
+      "R$ 350,00 por formulário, pagamento único. O valor não inclui assessoria completa, agendamento ou preparação para entrevista.",
   },
   {
     question: "Quais informações preciso fornecer?",

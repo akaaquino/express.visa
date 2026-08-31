@@ -24,11 +24,11 @@ export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.siteUrl),
   title: "Preenchimento de DS-160 | Visto Americano",
   description:
-    "Preenchimento profissional do DS-160 para visto americano. Atendimento online em português. Você fornece as informações e nós cuidamos do formulário. R$ 199,90.",
+    "Preenchimento profissional do DS-160 para visto americano. Atendimento online em português. Você fornece as informações e nós cuidamos do formulário. R$ 350,00.",
   openGraph: {
     title: "Preenchimento de DS-160 | Visto Americano",
     description:
-      "Preenchimento profissional do DS-160 para visto americano. Atendimento online em português. Você fornece as informações e nós cuidamos do formulário. R$ 199,90.",
+      "Preenchimento profissional do DS-160 para visto americano. Atendimento online em português. Você fornece as informações e nós cuidamos do formulário. R$ 350,00.",
     url: siteConfig.siteUrl,
     siteName: siteConfig.brandName,
     locale: "pt_BR",
@@ -38,7 +38,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Preenchimento de DS-160 | Visto Americano",
     description:
-      "Preenchimento profissional do DS-160 para visto americano. Atendimento online em português. Você fornece as informações e nós cuidamos do formulário. R$ 199,90.",
+      "Preenchimento profissional do DS-160 para visto americano. Atendimento online em português. Você fornece as informações e nós cuidamos do formulário. R$ 350,00.",
   },
   robots: {
     index: true,
@@ -64,7 +64,7 @@ const jsonLd = {
   areaServed: "BR",
   offers: {
     "@type": "Offer",
-    price: "199.90",
+    price: "350.00",
     priceCurrency: "BRL",
     url: siteConfig.siteUrl,
   },

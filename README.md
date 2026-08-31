@@ -35,7 +35,7 @@ Problem           — dores específicas do preenchimento
 Comparison        — "sozinho" vs "com a nossa equipe"
 HowItWorks        — 5 passos
 Included          — o que está incluso no serviço
-Pricing           — "Só precisa do DS-160?" + R$ 199,90
+Pricing           — "Só precisa do DS-160?" + R$ 350,00
 FullService       — upsell de assessoria completa (menor, secundário)
 Trust             — quem está por trás do atendimento (placeholders reais)
 Testimonials      — só exibe depoimentos reais; sem eles, mostra um
