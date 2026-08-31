@@ -13,20 +13,18 @@ npm run dev
 
 Acesse http://localhost:3000
 
-## Marca em processo de naming
+## Marca: VISTOGO
 
-O nome da marca ainda não está definido. Em vez de "Express Visa
-Solution", o site usa a variável `BRAND_NAME` em `config/site.ts`:
+A marca é **VISTOGO**, definida em `BRAND_NAME` (`config/site.ts`):
 
 ```ts
-export const BRAND_NAME = "[NOME DA MARCA]";
+export const BRAND_NAME = "VISTOGO";
 ```
 
-Quando o nome for escolhido, troque só esse valor — todo o site (header,
-footer, metadados, schema.org, páginas legais) lê daqui. Não há nome
-hardcoded em nenhum componente. O logo antigo (com "Express Visa
-Solution" desenhado no SVG) foi removido de `public/` — o header usa
-texto simples até haver um logo definitivo.
+Se o nome mudar de novo, troque só esse valor — todo o site (header,
+footer, metadados, schema.org, páginas legais) lê daqui. O logo usado
+é `public/logo.svg` (o SVG oficial da VISTOGO, com o wordmark e o
+ícone globo/avião em navy).
 
 ## Estrutura da página
 
@@ -111,12 +109,13 @@ git push
 
 ## Pendências antes de publicar
 
-- Definir o nome da marca (`BRAND_NAME` em `config/site.ts`) e um
-  logo/identidade visual definitivos.
 - Cadastrar as variáveis de ambiente de tracking na Vercel (opcional).
-- Substituir `[INSTAGRAM]` em `config/site.ts`.
-- Preencher `trustProfile` (foto, nome, cargo, experiência real,
-  Instagram) em `config/site.ts`.
+- Substituir `[INSTAGRAM]` (Instagram da marca, no footer) em
+  `config/site.ts` — diferente do Instagram pessoal já configurado em
+  `trustProfile`.
+- Preencher foto, nome, cargo e experiência real em `trustProfile`
+  (`config/site.ts`) — o Instagram (@annaclaracandrade) já está
+  configurado, faltam os demais campos.
 - Adicionar depoimentos reais ao array `testimonials` quando houver.
 - Preencher os dados jurídicos reais (razão social, CNPJ, endereço,
   e-mail do encarregado de dados) em `app/privacidade/page.tsx` e

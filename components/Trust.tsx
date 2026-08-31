@@ -27,9 +27,14 @@ export default function Trust() {
               <p className="mt-3 max-w-xl text-[14px] leading-relaxed text-ink/75">
                 {trustProfile.bio}
               </p>
-              <p className="mt-3 text-[13px] text-muted">
+              <a
+                href={trustProfile.instagramUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-3 inline-block text-[13px] text-muted hover:text-navy"
+              >
                 Instagram: {trustProfile.instagramHandle}
-              </p>
+              </a>
             </div>
           </div>
         </Reveal>

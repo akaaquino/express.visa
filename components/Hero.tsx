@@ -1,6 +1,6 @@
+import Image from "next/image";
 import { siteConfig, heroVariants, activeHeroVariant } from "@/config/site";
 import { WhatsAppLink } from "./WhatsAppButton";
-import HeroVisual from "./HeroVisual";
 
 const variant = heroVariants[activeHeroVariant];
 
@@ -58,8 +58,17 @@ export default function Hero() {
           </p>
         </div>
 
-        <div className="flex justify-center md:justify-end" aria-hidden="true">
-          <HeroVisual />
+        <div className="flex justify-center md:justify-end">
+          <div className="relative w-full max-w-[420px] overflow-hidden rounded-3xl shadow-[0_24px_60px_-20px_rgba(14,31,60,0.35)]">
+            <Image
+              src="/images/hero-passport.jpg"
+              alt="Passaporte brasileiro aberto na página com visto americano"
+              width={900}
+              height={600}
+              priority
+              className="h-auto w-full object-cover"
+            />
+          </div>
         </div>
       </div>
     </section>

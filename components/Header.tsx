@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { Menu, X } from "lucide-react";
+import Image from "next/image";
 import { siteConfig } from "@/config/site";
 import { WhatsAppLink } from "./WhatsAppButton";
 
@@ -17,11 +18,16 @@ export default function Header() {
   return (
     <header className="sticky top-0 z-50 border-b border-border bg-bg/90 backdrop-blur supports-[backdrop-filter]:bg-bg/70">
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-5 md:px-8">
-        <a
-          href="#top"
-          className="font-display text-[17px] font-semibold tracking-tight text-navy"
-        >
-          {siteConfig.brandName}
+        <a href="#top" className="flex items-center" aria-label={siteConfig.brandName}>
+          <Image
+            src="/logo.svg"
+            alt={siteConfig.brandName}
+            width={200}
+            height={32}
+            priority
+            unoptimized
+            className="h-7 w-auto md:h-8"
+          />
         </a>
 
         <nav className="hidden items-center gap-8 md:flex" aria-label="Navegação principal">

@@ -5,10 +5,8 @@
 // esse tipo de ajuste.
 // ---------------------------------------------------------------------------
 
-// A marca está em processo de naming — NÃO usar "Express Visa Solution"
-// em nenhum lugar do código. Troque só este valor quando o nome
-// definitivo for escolhido; toda a página lê daqui.
-export const BRAND_NAME = "[NOME DA MARCA]";
+// A marca já tem nome definido: VISTOGO.
+export const BRAND_NAME = "VISTOGO";
 
 export const siteConfig = {
   brandName: BRAND_NAME,
@@ -54,13 +52,16 @@ export const trackingConfig = {
 // ---------------------------------------------------------------------------
 // A pessoa por trás do atendimento (ver components/Trust.tsx).
 // Preencha com dados reais quando disponíveis — nada aqui é inventado.
+// O Instagram já foi confirmado; nome, cargo, bio e foto seguem como
+// placeholder até serem confirmados.
 // ---------------------------------------------------------------------------
 export const trustProfile = {
   photoPlaceholder: "[INSERIR FOTO]",
   name: "[NOME]",
   role: "[CARGO]",
   bio: "[EXPERIÊNCIA REAL]",
-  instagramHandle: "[INSTAGRAM]",
+  instagramHandle: "@annaclaracandrade",
+  instagramUrl: "https://www.instagram.com/annaclaracandrade/",
 } as const;
 
 // ---------------------------------------------------------------------------
