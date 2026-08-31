@@ -5,8 +5,9 @@ const items = [
   "Preenchimento do DS-160",
   "Atendimento em português",
   "Organização das informações fornecidas",
-  "Conferência do preenchimento",
   "Orientação durante a coleta das informações",
+  "Conferência do preenchimento",
+  "Revisão antes da finalização",
   "Entrega da confirmação do formulário",
 ];
 
@@ -38,12 +39,7 @@ export default function Included() {
           </ul>
         </Reveal>
 
-        <Reveal className="mt-8 space-y-2">
-          <p className="max-w-2xl text-[13.5px] leading-relaxed text-muted">
-            O serviço é exclusivamente para preenchimento do DS-160. Caso
-            você precise de acompanhamento completo do processo, temos uma
-            modalidade de assessoria completa.
-          </p>
+        <Reveal className="mt-8">
           <p className="max-w-2xl text-[13.5px] leading-relaxed text-muted">
             Você continua responsável pela veracidade das informações
             fornecidas. Nós realizamos o preenchimento com base no que

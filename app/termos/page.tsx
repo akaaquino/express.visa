@@ -4,7 +4,7 @@ import Footer from "@/components/Footer";
 import { siteConfig } from "@/config/site";
 
 export const metadata: Metadata = {
-  title: `Termos de Uso | ${siteConfig.companyName}`,
+  title: `Termos de Uso | ${siteConfig.brandName}`,
   robots: { index: true, follow: true },
 };
 
@@ -26,7 +26,7 @@ export default function TermosPage() {
               1. Sobre o serviço
             </h2>
             <p className="mt-3">
-              {siteConfig.companyName} ([RAZÃO SOCIAL], CNPJ [CNPJ]) presta
+              {siteConfig.brandName} ([RAZÃO SOCIAL], CNPJ [CNPJ]) presta
               o serviço de preenchimento do formulário DS-160 para
               solicitação de visto americano, mediante as informações
               fornecidas pelo cliente. O serviço é contratado através do

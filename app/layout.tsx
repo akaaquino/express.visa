@@ -30,7 +30,7 @@ export const metadata: Metadata = {
     description:
       "Preenchimento profissional do DS-160 para visto americano. Atendimento online em português. Você fornece as informações e nós cuidamos do formulário. R$ 199,90.",
     url: siteConfig.siteUrl,
-    siteName: siteConfig.companyName,
+    siteName: siteConfig.brandName,
     locale: "pt_BR",
     type: "website",
   },
@@ -53,12 +53,12 @@ const jsonLd = {
   "@context": "https://schema.org",
   "@type": "Service",
   serviceType: "Preenchimento de formulário DS-160",
-  name: `Preenchimento de DS-160 — ${siteConfig.companyName}`,
+  name: `Preenchimento de DS-160 — ${siteConfig.brandName}`,
   description:
     "Preenchimento profissional do formulário DS-160 para solicitação de visto americano, com atendimento em português.",
   provider: {
     "@type": "Organization",
-    name: siteConfig.companyName,
+    name: siteConfig.brandName,
     url: siteConfig.siteUrl,
   },
   areaServed: "BR",

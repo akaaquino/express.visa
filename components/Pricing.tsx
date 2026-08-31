@@ -21,14 +21,18 @@ export default function Pricing() {
 
             <div className="mx-auto max-w-xl text-center">
               <h2 className="font-display text-2xl font-semibold tracking-tight text-navy sm:text-3xl">
-                Seu DS-160 sem complicação.
+                Só precisa do DS-160?
               </h2>
+              <p className="mt-4 text-[14.5px] leading-relaxed text-ink/70">
+                Se você já decidiu solicitar seu visto e precisa apenas de
+                ajuda com o formulário:
+              </p>
 
-              <p className="mt-8 font-display text-5xl font-semibold tracking-tight text-navy sm:text-6xl">
+              <p className="mt-6 font-display text-5xl font-semibold tracking-tight text-navy sm:text-6xl">
                 {siteConfig.price}
               </p>
               <p className="mt-3 text-[14px] text-muted">
-                Por formulário. Pagamento único.
+                Pagamento único por formulário.
               </p>
 
               <div className="mt-9 flex justify-center">
@@ -41,6 +45,11 @@ export default function Pricing() {
                 </WhatsAppLink>
               </div>
 
+              <p className="mt-6 text-[12.5px] text-muted">
+                Não inclui assessoria completa, agendamento ou preparação
+                para entrevista.
+              </p>
+
               <div className="mt-10 border-t border-border pt-8">
                 <p className="text-[14.5px] font-medium text-ink">
                   Vai viajar em família?
@@ -51,7 +60,7 @@ export default function Pricing() {
                 </p>
                 <div className="mt-4">
                   <WhatsAppLink
-                    location="pricing_family"
+                    location="family"
                     messageKey="family"
                     variant="ghost"
                   >

@@ -66,14 +66,14 @@ export default function WhatsAppFixedBar() {
         target="_blank"
         rel="noopener noreferrer"
         onClick={() => {
-          analytics.clickWhatsapp("sticky_mobile", "Falar no WhatsApp");
-          analytics.clickCta("Falar no WhatsApp", "sticky_mobile");
+          analytics.clickWhatsapp("sticky_mobile", "Quero preencher meu DS-160");
+          analytics.clickCta("Quero preencher meu DS-160", "sticky_mobile");
         }}
         className="flex w-full items-center justify-center gap-2 rounded-full bg-navy px-6 py-3.5 text-[15px] font-medium text-white"
         aria-label="Falar com um especialista no WhatsApp"
       >
         <MessageCircle size={18} strokeWidth={2} aria-hidden="true" />
-        Falar no WhatsApp
+        Quero preencher meu DS-160
       </a>
     </div>
   );

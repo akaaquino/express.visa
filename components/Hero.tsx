@@ -28,8 +28,9 @@ export default function Hero() {
           </p>
 
           <p className="mt-5 max-w-md text-[15px] leading-relaxed text-ink/75">
-            Você fornece suas informações. Nossa equipe organiza e preenche
-            seu DS-160 de forma simples, com atendimento em português.
+            Um serviço profissional para quem precisa preencher o
+            formulário do visto americano sem perder horas tentando fazer
+            tudo sozinho.
           </p>
 
           <div className="mt-8 flex items-baseline gap-2">
@@ -52,8 +53,8 @@ export default function Hero() {
           </div>
 
           <p className="mt-6 text-[13px] text-muted">
-            Atendimento online &bull; Processo simples &bull; Sem promessa
-            de aprovação
+            Atendimento em português &bull; Processo guiado &bull; Revisão
+            antes da finalização
           </p>
         </div>
 

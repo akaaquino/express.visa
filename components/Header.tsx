@@ -2,7 +2,6 @@
 
 import { useState } from "react";
 import { Menu, X } from "lucide-react";
-import Image from "next/image";
 import { siteConfig } from "@/config/site";
 import { WhatsAppLink } from "./WhatsAppButton";
 
@@ -18,16 +17,11 @@ export default function Header() {
   return (
     <header className="sticky top-0 z-50 border-b border-border bg-bg/90 backdrop-blur supports-[backdrop-filter]:bg-bg/70">
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-5 md:px-8">
-        <a href="#top" className="flex items-center" aria-label={siteConfig.companyName}>
-          <Image
-            src="/logo.svg"
-            alt={siteConfig.companyName}
-            width={180}
-            height={44}
-            priority
-            unoptimized
-            className="h-7 w-auto md:h-8"
-          />
+        <a
+          href="#top"
+          className="font-display text-[17px] font-semibold tracking-tight text-navy"
+        >
+          {siteConfig.brandName}
         </a>
 
         <nav className="hidden items-center gap-8 md:flex" aria-label="Navegação principal">
@@ -44,7 +38,7 @@ export default function Header() {
 
         <div className="hidden md:block">
           <WhatsAppLink location="header" messageKey="default">
-            Falar no WhatsApp
+            Quero preencher meu DS-160
           </WhatsAppLink>
         </div>
 
@@ -83,7 +77,7 @@ export default function Header() {
               messageKey="default"
               className="w-full"
             >
-              Falar no WhatsApp
+              Quero preencher meu DS-160
             </WhatsAppLink>
           </div>
         </div>

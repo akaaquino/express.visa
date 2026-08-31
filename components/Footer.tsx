@@ -26,7 +26,7 @@ export default function Footer() {
         <div className="flex flex-col gap-10 md:flex-row md:items-start md:justify-between">
           <div>
             <p className="font-display text-[16px] font-semibold text-navy">
-              {siteConfig.companyName}
+              {siteConfig.brandName}
             </p>
             <p className="mt-1.5 text-[13.5px] text-muted">
               {siteConfig.tagline}.
@@ -66,13 +66,11 @@ export default function Footer() {
         <p className="mt-12 max-w-2xl text-[12px] leading-relaxed text-muted">
           O serviço de preenchimento do DS-160 não garante a concessão do
           visto. A decisão sobre a concessão do visto é de responsabilidade
-          exclusiva das autoridades competentes dos Estados Unidos. Para os
-          demais destinos atendidos, aplica-se a mesma regra perante as
-          autoridades de cada país.
+          exclusiva das autoridades competentes dos Estados Unidos.
         </p>
 
         <p className="mt-6 text-[12px] text-muted">
-          © {new Date().getFullYear()} {siteConfig.companyName}. Todos os
+          © {new Date().getFullYear()} {siteConfig.brandName}. Todos os
           direitos reservados.
         </p>
       </div>

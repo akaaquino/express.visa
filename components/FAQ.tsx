@@ -7,9 +7,14 @@ import { analytics } from "@/lib/analytics";
 
 const faqs = [
   {
-    question: "Preciso saber inglês?",
+    question: "Preciso saber inglês para preencher o DS-160?",
     answer:
       "Não. Você fornece as informações em português, no nosso questionário, e nós realizamos o preenchimento do DS-160 no idioma exigido.",
+  },
+  {
+    question: "Quanto custa?",
+    answer:
+      "R$ 199,90 por formulário, pagamento único. O valor não inclui assessoria completa, agendamento ou preparação para entrevista.",
   },
   {
     question: "Quais informações preciso fornecer?",
@@ -17,22 +22,12 @@ const faqs = [
       "Dados pessoais, familiares, profissionais e informações sobre a viagem pretendida. Nosso questionário organiza tudo isso por assunto, de forma simples.",
   },
   {
-    question: "Quanto custa?",
+    question: "Quanto tempo leva o preenchimento?",
     answer:
-      "R$ 199,90 por formulário, pagamento único. O preço aparece na seção de valores, mais acima.",
+      "Depende de quando você nos envia as informações completas. Assim que recebemos tudo, organizamos e preenchemos o formulário em poucos dias úteis.",
   },
   {
-    question: "Vocês garantem a aprovação?",
-    answer:
-      "Nenhuma empresa pode garantir a aprovação de um visto. A decisão sobre a concessão do visto é de responsabilidade das autoridades competentes dos Estados Unidos.",
-  },
-  {
-    question: "O preenchimento inclui agendamento?",
-    answer:
-      "Não. Este serviço é exclusivo para o preenchimento do DS-160. O agendamento de entrevista, quando exigido, é feito separadamente pelo próprio solicitante.",
-  },
-  {
-    question: "Vocês preenchem para famílias?",
+    question: "Vocês fazem o formulário para famílias?",
     answer:
       "Sim. Cada pessoa precisa de um DS-160 individual, incluindo crianças. Consulte condições especiais para múltiplos formulários da mesma família.",
   },
@@ -42,14 +37,19 @@ const faqs = [
       "Sim. Esse é exatamente o nosso serviço principal: o preenchimento do DS-160, sem exigir a contratação de uma assessoria completa.",
   },
   {
-    question: "Depois de preencher o DS-160, o que faço?",
+    question: "O serviço inclui o agendamento?",
     answer:
-      "Você revisa as informações preenchidas, confirma que estão corretas e segue com os próximos passos do seu processo, como pagamento da taxa e agendamento da entrevista.",
+      "Não. Este serviço é exclusivo para o preenchimento do DS-160. O agendamento de entrevista é feito separadamente pelo próprio solicitante.",
   },
   {
-    question: "Como recebo o formulário?",
+    question: "Vocês garantem a aprovação do visto?",
     answer:
-      "Após a finalização e sua revisão, enviamos a confirmação do DS-160 para que você guarde e utilize no dia da entrevista.",
+      "Nenhuma empresa pode garantir a aprovação do visto. A decisão sobre a concessão do visto é de responsabilidade das autoridades competentes dos Estados Unidos.",
+  },
+  {
+    question: "O que acontece depois que o DS-160 é finalizado?",
+    answer:
+      "Você revisa as informações preenchidas, confirma que estão corretas e recebe a confirmação do formulário para usar nos próximos passos, como pagamento da taxa e agendamento da entrevista.",
   },
 ];
 

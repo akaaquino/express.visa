@@ -1,12 +1,12 @@
 import Header from "@/components/Header";
 import Hero from "@/components/Hero";
-import ValueProof from "@/components/ValueProof";
+import Problem from "@/components/Problem";
+import Comparison from "@/components/Comparison";
 import HowItWorks from "@/components/HowItWorks";
 import Included from "@/components/Included";
 import Pricing from "@/components/Pricing";
+import FullService from "@/components/FullService";
 import Trust from "@/components/Trust";
-import Audience from "@/components/Audience";
-import Destinations from "@/components/Destinations";
 import Testimonials from "@/components/Testimonials";
 import FAQ from "@/components/FAQ";
 import FinalCTA from "@/components/FinalCTA";
@@ -19,13 +19,13 @@ export default function Home() {
       <Header />
       <main>
         <Hero />
-        <ValueProof />
+        <Problem />
+        <Comparison />
         <HowItWorks />
         <Included />
         <Pricing />
+        <FullService />
         <Trust />
-        <Audience />
-        <Destinations />
         <Testimonials />
         <FAQ />
         <FinalCTA />

@@ -5,10 +5,15 @@
 // esse tipo de ajuste.
 // ---------------------------------------------------------------------------
 
+// A marca está em processo de naming — NÃO usar "Express Visa Solution"
+// em nenhum lugar do código. Troque só este valor quando o nome
+// definitivo for escolhido; toda a página lê daqui.
+export const BRAND_NAME = "[NOME DA MARCA]";
+
 export const siteConfig = {
-  companyName: "Express Visa Solution",
+  brandName: BRAND_NAME,
   serviceName: "Preenchimento de DS-160",
-  tagline: "Preenchimento profissional do DS-160",
+  tagline: "Preenchimento profissional do DS-160 para visto americano",
 
   // Apenas dígitos, com código do país. Ex: 5511999999999
   whatsappNumber: "5562991414099",
@@ -25,7 +30,7 @@ export const siteConfig = {
   termsUrl: "/termos",
 
   // URL de produção atual na Vercel. Atualize quando o domínio próprio
-  // (ex: expressvisasolution.com.br) estiver configurado.
+  // estiver configurado.
   siteUrl: "https://express-visa-rust.vercel.app",
 } as const;
 
@@ -47,18 +52,37 @@ export const trackingConfig = {
 } as const;
 
 // ---------------------------------------------------------------------------
-// Destinos atendidos além do produto de entrada (DS-160). Exibidos em
-// uma seção secundária — o foco principal da página continua sendo o
-// DS-160.
+// A pessoa por trás do atendimento (ver components/Trust.tsx).
+// Preencha com dados reais quando disponíveis — nada aqui é inventado.
+// ---------------------------------------------------------------------------
+export const trustProfile = {
+  photoPlaceholder: "[INSERIR FOTO]",
+  name: "[NOME]",
+  role: "[CARGO]",
+  bio: "[EXPERIÊNCIA REAL]",
+  instagramHandle: "[INSTAGRAM]",
+} as const;
+
+// ---------------------------------------------------------------------------
+// Depoimentos reais de clientes. Vazio por padrão — a seção de prova
+// social só exibe conteúdo real, nunca placeholders fictícios. Adicione
+// itens aqui assim que houver depoimentos reais (ver
+// components/Testimonials.tsx).
+// ---------------------------------------------------------------------------
+export type Testimonial = {
+  quote: string;
+  name: string;
+  location: string;
+};
+
+export const testimonials: Testimonial[] = [];
+
+// ---------------------------------------------------------------------------
+// Destinos além do DS-160 (Canadá, México). Não exibidos na landing
+// principal — reservados para futuras páginas dedicadas (/canada,
+// /mexico). Esta landing é exclusivamente sobre o visto americano.
 // ---------------------------------------------------------------------------
 export const destinations = [
-  {
-    id: "usa",
-    country: "Estados Unidos",
-    form: "Formulário DS-160",
-    description:
-      "Preenchimento completo do DS-160 para solicitação do visto americano.",
-  },
   {
     id: "canada",
     country: "Canadá",
@@ -82,8 +106,9 @@ export const destinations = [
 // ---------------------------------------------------------------------------
 export const heroVariants = {
   A: {
-    headline: "Precisa preencher seu DS-160?",
-    subheadline: "Nós cuidamos do preenchimento para você.",
+    headline: "Seu visto americano começa aqui.",
+    subheadline:
+      "Você fornece as informações. Nós cuidamos do preenchimento do seu DS-160.",
     cta: "Quero preencher meu DS-160",
   },
   B: {
@@ -96,21 +121,20 @@ export const heroVariants = {
 export const activeHeroVariant: keyof typeof heroVariants = "A";
 
 export const whatsappMessages = {
-  default:
-    "Olá! Vim pela página e gostaria de contratar o preenchimento do meu DS-160.",
+  default: "Olá! Quero contratar o preenchimento do meu DS-160.",
   pricing:
-    "Olá! Vi que o preenchimento do DS-160 custa R$ 199,90 e gostaria de contratar.",
+    "Olá! Vi o serviço de preenchimento do DS-160 por R$ 199,90 e gostaria de contratar.",
   family:
-    "Olá! Gostaria de saber sobre o preenchimento de DS-160 para minha família.",
+    "Olá! Gostaria de saber como funciona o preenchimento de DS-160 para minha família.",
   advisory:
-    "Olá! Gostaria de saber mais sobre a assessoria completa para visto americano.",
-  usa: "Olá! Gostaria de consultar os valores para o preenchimento do DS-160 (Estados Unidos).",
+    "Olá! Gostaria de conhecer a assessoria completa para visto americano.",
+  exitIntent:
+    "Olá! Ainda tenho dúvidas sobre o preenchimento do meu DS-160.",
+  // Reservado para futuras páginas /canada e /mexico.
   canada:
     "Olá! Gostaria de consultar os valores para o preenchimento do visto/eTA do Canadá.",
   mexico:
     "Olá! Gostaria de consultar os valores para o preenchimento do visto/FMM do México.",
-  exitIntent:
-    "Olá! Ainda tenho dúvidas sobre o preenchimento do meu DS-160.",
 } as const;
 
 export type WhatsappMessageKey = keyof typeof whatsappMessages;

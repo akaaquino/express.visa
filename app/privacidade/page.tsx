@@ -4,7 +4,7 @@ import Footer from "@/components/Footer";
 import { siteConfig } from "@/config/site";
 
 export const metadata: Metadata = {
-  title: `Política de Privacidade | ${siteConfig.companyName}`,
+  title: `Política de Privacidade | ${siteConfig.brandName}`,
   robots: { index: true, follow: true },
 };
 
@@ -27,7 +27,7 @@ export default function PrivacidadePage() {
             </h2>
             <p className="mt-3">
               Esta política se aplica ao site {siteConfig.siteUrl}, operado
-              por {siteConfig.companyName} ([RAZÃO SOCIAL], CNPJ
+              por {siteConfig.brandName} ([RAZÃO SOCIAL], CNPJ
               [CNPJ], com sede em [ENDEREÇO COMPLETO]). Para dúvidas sobre
               esta política ou sobre o tratamento dos seus dados, entre em
               contato pelo e-mail [E-MAIL DO ENCARREGADO DE DADOS/DPO] ou
