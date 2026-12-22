@@ -4,7 +4,12 @@ import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { WhatsAppLink } from "./WhatsAppButton";
 
-const steps = [
+const steps: {
+  title: string;
+  description: string;
+  photo: string;
+  sizes?: string;
+}[] = [
   {
     title: "Entre em contato",
     description: "Você conversa com a VISTOGO pelo WhatsApp.",
@@ -29,6 +34,8 @@ const steps = [
     title: "Receba a confirmação",
     description: "Entregamos a confirmação do formulário preenchido.",
     photo: "/images/monument-valley.jpg",
+    // Foto deitada em janela alta: precisa de mais largura que as outras.
+    sizes: "(min-width: 768px) 90vw, 95vh",
   },
 ];
 
@@ -99,7 +106,7 @@ export default function HowItWorks() {
                       alt=""
                       fill
                       quality={88}
-                      sizes="(min-width: 768px) 26vw, 64vw"
+                      sizes={step.sizes ?? "(min-width: 768px) 36vw, 80vw"}
                       data-ativa={i === active}
                       className="object-cover"
                     />
