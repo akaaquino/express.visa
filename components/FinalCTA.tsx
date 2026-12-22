@@ -10,7 +10,8 @@ export default function FinalCTA() {
           alt=""
           fill
           quality={88}
-          sizes="100vw"
+          // Foto deitada em tela em pé: a altura é que define a largura usada.
+          sizes="(max-aspect-ratio: 3/2) 150vh, 100vw"
           className="object-cover object-[46%_60%]"
         />
         <div className="absolute inset-0 bg-[#0b1119]/35" />
