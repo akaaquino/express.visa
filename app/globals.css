@@ -336,11 +336,33 @@ summary:focus-visible {
 }
 
 /* ---- Etapas -------------------------------------------------------------- */
-.etapas-visor {
+/* Celular: a cena inteira fica presa na tela enquanto as cinco etapas
+   passam. Computador (abaixo): a janela fica e a lista corre ao lado. */
+.etapas-corpo {
+  height: 430svh;
+}
+
+.etapas-palco {
   position: sticky;
-  --altura: min(78svh, 52vw);
-  top: calc((100svh - var(--altura)) / 2);
-  height: var(--altura);
+  top: 0;
+  display: flex;
+  flex-direction: column;
+  height: 100svh;
+  padding: 4.75rem 0 6rem;
+}
+
+.etapas-coluna {
+  flex: 1;
+  min-height: 0;
+}
+
+.etapas-visor {
+  --janela: 62vw;
+  --raio: 31vw / 29vw;
+  --numero: min(66vw, 40svh);
+  --numero-x: 42vw;
+  position: relative;
+  height: 100%;
 }
 
 .etapas-camada {
@@ -349,14 +371,14 @@ summary:focus-visible {
 }
 
 .etapas-foto {
-  clip-path: inset(0 calc(100% - 26vw) 0 0 round 13vw / 12.4vw);
+  clip-path: inset(0 calc(100% - var(--janela)) 0 0 round var(--raio));
   color: #fff;
 }
 
 .etapas-foto > div {
   position: absolute;
   inset: 0 auto 0 0;
-  width: 26vw;
+  width: var(--janela);
 }
 
 .etapas-foto img {
@@ -373,8 +395,8 @@ summary:focus-visible {
 .etapas-numero {
   position: absolute;
   bottom: -0.1em;
-  left: 17.5vw;
-  font-size: min(27vw, 52svh);
+  left: var(--numero-x);
+  font-size: var(--numero);
   font-weight: 400;
   line-height: 1;
   letter-spacing: -0.06em;
@@ -382,54 +404,91 @@ summary:focus-visible {
 }
 
 .etapas-trilho {
-  position: absolute;
-  inset: 0 auto 0 0;
-  width: 1px;
+  height: 1px;
+  margin: 1.75rem 0 1.4rem;
   background: var(--color-border);
 }
 
 .etapas-trilho > span {
-  position: absolute;
-  inset: 0;
+  display: block;
+  height: 100%;
   background: var(--color-ink);
-  transform-origin: top;
+  transform: scaleX(var(--avanco));
+  transform-origin: left;
   transition: transform 0.9s var(--saida);
 }
 
-/* No celular, a mesma ideia em miniatura, ao lado de cada etapa. */
-.etapa-selo {
-  position: relative;
-  width: 7.2rem;
-  height: 8rem;
+.etapas-lista {
+  display: grid;
 }
 
-.etapa-selo b {
-  position: absolute;
-  bottom: -0.06em;
-  left: 0.62em;
-  font-size: 5.6rem;
-  font-weight: 400;
-  line-height: 1;
-  letter-spacing: -0.06em;
+.etapas-lista > li {
+  grid-area: 1 / 1;
+  transition: opacity 0.45s, transform 0.7s var(--saida);
 }
 
-.etapa-selo > div {
-  position: absolute;
-  inset: 0;
-  color: #fff;
-  clip-path: inset(0 2.1rem 0 0 round 2.55rem / 2.5rem);
+.etapas-lista > li:not([data-posicao="atual"]) {
+  opacity: 0;
+  transform: translateY(1.75rem);
+  transition-duration: 0.2s, 0.7s;
 }
 
-.etapa-selo > div::before {
-  content: "";
-  position: absolute;
-  z-index: 1;
-  inset: 0;
-  background: rgb(14 20 32 / 0.18);
+.etapas-lista > li[data-posicao="antes"] {
+  transform: translateY(-1.75rem);
 }
 
-.etapa-selo > div b {
-  z-index: 2;
+@media (min-width: 768px) {
+  .etapas-corpo {
+    height: auto;
+    margin-top: 4vw;
+  }
+
+  .etapas-palco {
+    position: static;
+    display: grid;
+    grid-template-columns: 50vw 1fr;
+    height: auto;
+    padding: 0;
+  }
+
+  .etapas-visor {
+    --janela: 26vw;
+    --raio: 13vw / 12.4vw;
+    --numero: min(27vw, 52svh);
+    --numero-x: 17.5vw;
+    --altura: min(78svh, 52vw);
+    position: sticky;
+    top: calc((100svh - var(--altura)) / 2);
+    height: var(--altura);
+  }
+
+  .etapas-trilho {
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: 1px;
+    height: auto;
+    margin: 0;
+  }
+
+  .etapas-trilho > span {
+    transform: scaleY(var(--avanco));
+    transform-origin: top;
+  }
+
+  .etapas-lista {
+    display: block;
+  }
+
+  .etapas-lista > li,
+  .etapas-lista > li:not([data-posicao="atual"]) {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: min(44svh, 30vw);
+    padding-left: 3.4vw;
+    opacity: 1;
+    transform: none;
+  }
 }
 
 /* ---- Janelas simples ------------------------------------------------------ */
@@ -549,7 +608,7 @@ summary:focus-visible {
     .final-texto {
       animation: surge linear both;
       animation-timeline: --final;
-      animation-range: contain 34% contain 64%;
+      animation-range: contain 50% contain 76%;
     }
   }
 }
@@ -679,12 +738,49 @@ summary:focus-visible {
   }
 }
 
-/* Navegador sem animação por rolagem: os dois idiomas, lado a lado. */
+/* Navegador sem animação por rolagem: antes do JavaScript, os dois idiomas
+   lado a lado; depois, components/ScrollEffects.tsx conduz o movimento. */
 @supports not (animation-timeline: view()) {
   .campo {
     display: flex;
     flex-wrap: wrap;
     column-gap: 0.5em;
     height: auto;
+  }
+
+  :root[data-rolagem="js"] {
+    .campo {
+      display: grid;
+      height: 1.32em;
+    }
+
+    .campo > span {
+      grid-area: 1 / 1;
+      transition: opacity 0.4s, transform 0.6s var(--saida);
+    }
+
+    .campo:not([data-traduzido]) > :last-child {
+      opacity: 0;
+      transform: translateY(100%);
+    }
+
+    .campo[data-traduzido] > [lang="en"] {
+      opacity: 0;
+      transform: translateY(-100%);
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    :root[data-rolagem="js"] {
+      .final {
+        height: 190svh;
+      }
+
+      .final-quadro {
+        position: sticky;
+        top: 0;
+        height: 100svh;
+      }
+    }
   }
 }

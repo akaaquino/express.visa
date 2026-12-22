@@ -34,8 +34,8 @@ footer, metadados, schema.org, páginas legais) lê daqui. O logo usado
   marinho da marca `#0e1f3c` só em botões e logo.
 - **Tipografia:** Inter Tight variável, 44 KB, em `app/fonts`.
 - **Movimento:** CSS guiado pela rolagem (`animation-timeline`). Com
-  "reduzir movimento" ligado no sistema, só esmaecimentos. Sem suporte no
-  navegador, tudo aparece parado e no lugar.
+  "reduzir movimento" ligado no sistema, só esmaecimentos. Em
+  navegadores sem suporte, `components/ScrollEffects.tsx` faz o mesmo.
 - **Logos:** `public/logo.svg` (azul) e `public/logo-branca.svg` (branca).
 
 ### Fotografias

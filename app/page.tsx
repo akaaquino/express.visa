@@ -8,6 +8,7 @@ import Trust from "@/components/Trust";
 import Testimonials from "@/components/Testimonials";
 import FAQ from "@/components/FAQ";
 import FinalCTA from "@/components/FinalCTA";
+import ScrollEffects from "@/components/ScrollEffects";
 import Footer from "@/components/Footer";
 import WhatsAppFixedBar from "@/components/WhatsAppButton";
 
@@ -28,6 +29,7 @@ export default function Home() {
       </main>
       <Footer />
       <WhatsAppFixedBar />
+      <ScrollEffects />
     </>
   );
 }
