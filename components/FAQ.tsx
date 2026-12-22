@@ -1,6 +1,5 @@
 "use client";
 
-import { Plus } from "lucide-react";
 import { siteConfig } from "@/config/site";
 import SectionViewTracker from "./SectionViewTracker";
 import { analytics } from "@/lib/analytics";
@@ -8,7 +7,7 @@ import { analytics } from "@/lib/analytics";
 const onView = () => analytics.viewFaq();
 
 const link =
-  "font-medium text-navy underline decoration-navy/35 decoration-1 underline-offset-4 hover:decoration-navy";
+  "font-medium text-ink underline decoration-ink/40 decoration-1 underline-offset-4 hover:decoration-ink";
 
 const faqs: { question: string; answer: React.ReactNode }[] = [
   {
@@ -21,7 +20,7 @@ const faqs: { question: string; answer: React.ReactNode }[] = [
     answer: `${siteConfig.price} por formulário, em pagamento único. A taxa consular do visto é paga à parte.`,
   },
   {
-    question: "Quais informações vou precisar informar?",
+    question: "Quais informações vou precisar fornecer?",
     answer:
       "Dados pessoais, familiares e profissionais, além de informações sobre a viagem. O questionário separa tudo por assunto.",
   },
@@ -66,27 +65,23 @@ const faqs: { question: string; answer: React.ReactNode }[] = [
 
 export default function FAQ() {
   return (
-    <section id="duvidas" className="px-5 pb-24 md:px-8 md:pb-40">
+    <section id="duvidas" className="px-[var(--margem)] pb-24 md:pb-[12vw]">
       <SectionViewTracker onView={onView} />
 
-      <div className="grid gap-10 lg:grid-cols-[1fr_2fr] lg:gap-8">
-        <h2 className="text-4xl font-medium leading-[1.05] tracking-[-0.035em] text-navy md:text-6xl">
+      <div className="grid gap-10 lg:grid-cols-[33vw_1fr] lg:gap-0">
+        <h2 className="t-media lg:sticky lg:top-28 lg:self-start">
           Dúvidas
+          <br className="hidden lg:block" /> frequentes
         </h2>
 
         <div className="border-b border-border">
           {faqs.map((faq) => (
-            <details key={faq.question} className="group border-t border-border">
-              <summary className="flex cursor-pointer list-none items-center justify-between gap-6 py-6 text-xl font-medium leading-snug tracking-[-0.015em] text-navy md:text-2xl [&::-webkit-details-marker]:hidden">
+            <details key={faq.question} name="duvidas" className="duvida border-t border-border">
+              <summary className="flex cursor-pointer list-none items-center justify-between gap-6 py-[1.15em] text-[clamp(1.25rem,1.9vw,2.2rem)] font-[450] leading-[1.15] tracking-[-0.028em]">
                 {faq.question}
-                <Plus
-                  size={24}
-                  strokeWidth={1.5}
-                  className="shrink-0 transition-transform duration-200 group-open:rotate-45"
-                  aria-hidden="true"
-                />
+                <span className="sinal" aria-hidden="true" />
               </summary>
-              <p className="max-w-[40rem] pb-8 text-lg leading-relaxed text-muted">
+              <p className="t-corpo max-w-[36rem] pb-9 pr-10 text-muted">
                 {faq.answer}
               </p>
             </details>

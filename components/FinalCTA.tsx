@@ -3,40 +3,27 @@ import { WhatsAppLink } from "./WhatsAppButton";
 
 export default function FinalCTA() {
   return (
-    <section className="on-sky relative isolate flex min-h-[40rem] items-center justify-center overflow-hidden bg-navy px-5 py-24 text-center text-white md:min-h-[54rem]">
-      <Image
-        src="/images/ceu-crepusculo.jpg"
-        alt=""
-        fill
-        sizes="100vw"
-        className="-z-20 object-cover"
-      />
-      <div className="absolute inset-0 -z-10 bg-navy/30" aria-hidden="true" />
-
-      <div className="janela-moldura w-full max-w-[23rem] md:max-w-[33rem]">
-        <div className="janela">
-          <Image
-            src="/images/ceu-azul.jpg"
-            alt=""
-            fill
-            sizes="(min-width: 768px) 528px, 368px"
-            className="-z-20 object-cover object-[35%_50%]"
-          />
-          <div className="absolute inset-0 -z-10 bg-navy/60" aria-hidden="true" />
-          <div className="flex h-full flex-col items-center justify-center px-7">
-            <h2 className="text-balance text-4xl font-medium leading-[1.04] tracking-[-0.04em] md:text-6xl">
-              Comece pelo formulário
-            </h2>
-            <p className="mt-5 max-w-[19rem] text-lg leading-snug text-white/90">
+    <section className="final escuro">
+      <div className="final-quadro">
+        <Image
+          src="/images/estrada.jpg"
+          alt=""
+          fill
+          quality={88}
+          sizes="100vw"
+          className="object-cover object-[46%_60%]"
+        />
+        <div className="absolute inset-0 bg-[#0b1119]/35" />
+        <div className="final-texto relative flex w-full flex-col gap-9 px-[var(--margem)] pb-28 pt-24 md:gap-[3.2vw] md:pb-[3.5vw] md:pt-[7vw]">
+          <h2 className="t-monumental max-w-[9.6em] text-[clamp(2.9rem,7.3vw,9.6rem)]">
+            Seu próximo destino começa com os primeiros passos.
+          </h2>
+          <div className="flex flex-col gap-7 md:flex-row md:items-center md:gap-10">
+            <p className="t-corpo max-w-[21rem]">
               Mande uma mensagem e receba o questionário em português.
             </p>
-            <WhatsAppLink
-              location="final_cta"
-              variant="inverse"
-              ctaName="Quero preencher meu DS-160"
-              className="mt-8 !px-6"
-            >
-              Chamar no WhatsApp
+            <WhatsAppLink location="final_cta" variant="inverse">
+              Começar meu DS-160
             </WhatsAppLink>
           </div>
         </div>

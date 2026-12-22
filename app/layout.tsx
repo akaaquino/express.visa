@@ -6,12 +6,12 @@ import CookieBanner from "@/components/CookieBanner";
 import ExitIntent from "@/components/ExitIntent";
 import "./globals.css";
 
-// Fonte auto-hospedada (variável, woff2 de 30 KB). A variável CSS precisa
+// Fonte auto-hospedada (variável, woff2 de 44 KB). A variável CSS precisa
 // ficar no <html>: os tokens de globals.css são resolvidos em :root.
-const instrument = localFont({
-  src: "./fonts/InstrumentSans.woff2",
-  variable: "--font-instrument",
-  weight: "400 700",
+const interTight = localFont({
+  src: "./fonts/InterTight.woff2",
+  variable: "--font-inter-tight",
+  weight: "100 900",
   display: "swap",
 });
 
@@ -68,7 +68,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="pt-BR" className={instrument.variable}>
+    <html lang="pt-BR" className={interTight.variable}>
       <body className="antialiased">
         <script
           type="application/ld+json"

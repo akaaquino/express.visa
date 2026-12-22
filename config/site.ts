@@ -24,8 +24,8 @@ export const siteConfig = {
   // "a partir de": esse é o valor cobrado pelo formulário.
   price: "R$ 350,00",
 
-  // Instagram da marca. Enquanto estiver vazio, o link não aparece no
-  // rodapé (antes apontava para um endereço inexistente).
+  // Instagram da marca. Enquanto estiver vazio, o rodapé usa o
+  // Instagram da Anna Clara (trustProfile).
   instagramUrl: "",
 
   // Página oficial do DS-160, do governo dos EUA. Exibida no rodapé e no
@@ -120,13 +120,14 @@ export const destinations = [
 // ---------------------------------------------------------------------------
 export const heroVariants = {
   A: {
-    headline: "Você responde em português. A gente preenche o DS-160.",
+    // Quebras de linha intencionais: as duas últimas atravessam a janela.
+    lines: ["Você responde", "em português.", "A gente preenche", "o DS-160."],
     subheadline:
       "O formulário do visto americano, preenchido por quem conhece cada campo e conferido por você antes do envio.",
     cta: "Quero preencher meu DS-160",
   },
   B: {
-    headline: "Seu visto americano começa aqui.",
+    lines: ["Seu visto", "americano", "começa aqui,", "no DS-160."],
     subheadline:
       "Você fornece as informações. Nós cuidamos do preenchimento do seu DS-160.",
     cta: "Começar meu DS-160",

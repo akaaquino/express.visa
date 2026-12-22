@@ -13,7 +13,7 @@ export default function PrivacidadePage() {
     <>
       <Header />
       <main className="mx-auto max-w-3xl px-5 pb-20 pt-32 md:px-8 md:pb-28 md:pt-40">
-        <h1 className="text-4xl font-medium tracking-tight text-navy md:text-5xl">
+        <h1 className="t-grande">
           Política de Privacidade
         </h1>
         <p className="mt-3 text-sm text-muted">
@@ -22,7 +22,7 @@ export default function PrivacidadePage() {
 
         <div className="mt-10 space-y-9 text-base leading-relaxed text-ink/85">
           <section>
-            <h2 className="text-xl font-medium text-navy">
+            <h2 className="text-xl font-medium">
               1. Quem somos
             </h2>
             <p className="mt-3">
@@ -36,7 +36,7 @@ export default function PrivacidadePage() {
           </section>
 
           <section>
-            <h2 className="text-xl font-medium text-navy">
+            <h2 className="text-xl font-medium">
               2. Quais dados coletamos
             </h2>
             <p className="mt-3">
@@ -59,7 +59,7 @@ export default function PrivacidadePage() {
           </section>
 
           <section>
-            <h2 className="text-xl font-medium text-navy">
+            <h2 className="text-xl font-medium">
               3. Finalidade do tratamento
             </h2>
             <p className="mt-3">
@@ -73,7 +73,7 @@ export default function PrivacidadePage() {
           </section>
 
           <section>
-            <h2 className="text-xl font-medium text-navy">
+            <h2 className="text-xl font-medium">
               4. Armazenamento
             </h2>
             <p className="mt-3">
@@ -87,7 +87,7 @@ export default function PrivacidadePage() {
           </section>
 
           <section>
-            <h2 className="text-xl font-medium text-navy">
+            <h2 className="text-xl font-medium">
               5. Compartilhamento
             </h2>
             <p className="mt-3">
@@ -99,7 +99,7 @@ export default function PrivacidadePage() {
           </section>
 
           <section>
-            <h2 className="text-xl font-medium text-navy">
+            <h2 className="text-xl font-medium">
               6. Seus direitos
             </h2>
             <p className="mt-3">
@@ -114,7 +114,7 @@ export default function PrivacidadePage() {
           </section>
 
           <section>
-            <h2 className="text-xl font-medium text-navy">
+            <h2 className="text-xl font-medium">
               7. Cookies
             </h2>
             <p className="mt-3">
