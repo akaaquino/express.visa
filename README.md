@@ -28,14 +28,16 @@ footer, metadados, schema.org, páginas legais) lê daqui. O logo usado
 
 ## Direção de arte
 
-- **Ideia:** a janela de avião. O texto atravessa a janela e muda de cor
-  dentro dela (duas camadas idênticas, a de cima recortada com `clip-path`).
+- **Ideia:** a janela de avião. Título e números ficam ao lado dela, sempre
+  em uma cor só.
 - **Cores:** papel aquecido `#f7f6f3`, cinza `#eae9e4`, tinta `#17181b` e o
   marinho da marca `#0e1f3c` só em botões e logo.
 - **Tipografia:** Inter Tight variável, 44 KB, em `app/fonts`.
 - **Movimento:** CSS guiado pela rolagem (`animation-timeline`). Com
   "reduzir movimento" ligado no sistema, só esmaecimentos. Em
   navegadores sem suporte, `components/ScrollEffects.tsx` faz o mesmo.
+- **Vidro:** em todos os botões e painéis; classes `.vidro` e `.vidro-marinho` em `globals.css`; ajuste a
+  transparência em `--opaco`.
 - **Logos:** `public/logo.svg` (azul) e `public/logo-branca.svg` (branca).
 
 ### Fotografias
@@ -59,8 +61,8 @@ Identificadores, para localizar a origem:
 ## Estrutura da página
 
 ```
-Header        — transparente no topo, some ao descer, volta ao subir
-Hero          — título atravessando a janela, preço e botões
+Header        — barra de vidro flutuante
+Hero          — título, janela, preço e botões
 Problem       — campos reais do DS-160 que viram português ao rolar
 HowItWorks    — cinco etapas; a janela troca de foto e número
 Pricing       — preço, o que inclui e o que não inclui

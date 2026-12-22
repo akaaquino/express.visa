@@ -6,7 +6,7 @@ import { getWhatsappOriginLabel, onUtmChange } from "@/lib/utm";
 import { analytics } from "@/lib/analytics";
 import { WhatsappMessageKey } from "@/config/site";
 
-type Variant = "primary" | "secondary" | "ghost" | "inverse" | "plain";
+type Variant = "primary" | "secondary" | "inverse" | "small" | "plain";
 
 /**
  * Origem paga da visita ("Google Ads", "Meta Ads"). É null no HTML do
@@ -36,10 +36,10 @@ export function WhatsAppLink({
   const originLabel = useOriginLabel();
 
   const styles: Record<Variant, string> = {
-    primary: "botao",
-    secondary: "botao botao-claro",
-    inverse: "botao botao-branco",
-    ghost: "elo",
+    primary: "botao vidro vidro-marinho",
+    secondary: "botao botao-claro vidro",
+    inverse: "botao botao-branco vidro",
+    small: "botao botao-claro botao-menor vidro",
     plain: "",
   };
   const isButton = styles[variant].startsWith("botao");
@@ -89,8 +89,8 @@ export default function WhatsAppFixedBar() {
 
   return (
     <div
-      className="barra-fixa fixed inset-x-0 bottom-0 z-40 bg-bg px-5 pt-3 md:hidden"
-      style={{ paddingBottom: "calc(0.75rem + env(safe-area-inset-bottom))" }}
+      className="barra-fixa fixed inset-x-0 bottom-0 z-40 px-4 md:hidden"
+      style={{ paddingBottom: "calc(1rem + env(safe-area-inset-bottom))" }}
     >
       <WhatsAppLink location="sticky_mobile" className="w-full">
         Quero preencher meu DS-160

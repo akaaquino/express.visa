@@ -45,7 +45,7 @@ export default function Destinations() {
                   <WhatsAppLink
                     location={`destination_${destination.id}`}
                     messageKey={destination.id}
-                    variant="ghost"
+                    variant="small"
                   >
                     Consultar valores
                   </WhatsAppLink>

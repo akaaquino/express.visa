@@ -70,16 +70,17 @@ export default function Pricing() {
           </ul>
 
           <p className="t-corpo mt-12 max-w-[27rem] md:mt-[4vw]">
-            Famílias têm condições especiais para mais de um formulário.{" "}
-            <WhatsAppLink
-              location="family"
-              messageKey="family"
-              variant="ghost"
-              ctaName="Consultar condições para família"
-            >
-              Consultar condições
-            </WhatsAppLink>
+            Famílias têm condições especiais para mais de um formulário.
           </p>
+          <WhatsAppLink
+            location="family"
+            messageKey="family"
+            variant="small"
+            ctaName="Consultar condições para família"
+            className="mt-4"
+          >
+            Consultar condições
+          </WhatsAppLink>
         </div>
       </div>
     </section>

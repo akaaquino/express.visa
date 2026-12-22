@@ -32,7 +32,7 @@
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 4.5rem;
+  scroll-padding-top: 5.5rem;
   -webkit-text-size-adjust: 100%;
 }
 
@@ -88,7 +88,7 @@ summary:focus-visible {
   letter-spacing: -0.008em;
 }
 
-/* ---- Ações ------------------------------------------------------------- */
+/* ---- Ações (todos os botões são de vidro; ver .vidro) ------------------------------------------------------------- */
 .botao {
   display: inline-flex;
   align-items: center;
@@ -96,24 +96,28 @@ summary:focus-visible {
   min-height: 3.25rem;
   padding: 0 1.6rem;
   border-radius: 99rem;
-  background: var(--color-navy);
-  color: #fff;
   font-size: 1.0625rem;
   font-weight: 500;
   letter-spacing: -0.01em;
   white-space: nowrap;
-  transition: background-color 0.4s;
+  transition: background-color 0.4s, box-shadow 0.4s;
 }
 
-.botao-claro {
-  background: var(--color-fog);
-  color: var(--color-ink);
-}
-
+.botao-claro,
 .botao-branco {
-  background: #fff;
   color: var(--color-ink);
 }
+
+.botao-menor {
+  min-height: 2.6rem;
+  padding: 0 1.15rem;
+}
+
+.botao-menor > span::before,
+.botao-menor > span::after {
+  font-size: 0.9375rem !important;
+}
+
 
 /* O texto sobe e uma cópia dele ocupa o lugar. */
 .botao > span {
@@ -145,15 +149,6 @@ summary:focus-visible {
 }
 
 @media (hover: hover) {
-  .botao:hover {
-    background: var(--color-ink);
-  }
-  .botao-claro:hover {
-    background: var(--color-border);
-  }
-  .botao-branco:hover {
-    background: var(--color-fog);
-  }
   .botao:hover > span::before,
   .botao:hover > span::after {
     transform: translateY(-100%);
@@ -183,27 +178,115 @@ summary:focus-visible {
   }
 }
 
+/* ---- Vidro ----------------------------------------------------------------
+   Camadas: cor translúcida, desfoque que aviva o que passa por trás, brilho
+   na borda (mais forte em cima e embaixo, como luz real) e sombra leve. */
+.vidro {
+  --tom: 255 255 255;
+  --opaco: 0.5;
+  --brilho: 0.95;
+  --reflexo: 0.38;
+  position: relative;
+  background:
+    linear-gradient(
+      165deg,
+      rgb(255 255 255 / var(--reflexo)),
+      rgb(255 255 255 / 0.03) 42%,
+      rgb(255 255 255 / calc(var(--reflexo) * 0.5))
+    ),
+    rgb(var(--tom) / var(--opaco));
+  -webkit-backdrop-filter: blur(18px) saturate(1.9) brightness(1.06);
+  backdrop-filter: blur(18px) saturate(1.9) brightness(1.06);
+  box-shadow:
+    inset 0 0 0 0.5px rgb(255 255 255 / 0.35),
+    inset 0 -8px 14px -10px rgb(255 255 255 / calc(var(--reflexo) * 1.4)),
+    0 0 0 0.5px rgb(14 31 60 / 0.09),
+    0 10px 34px -10px rgb(14 31 60 / 0.28);
+}
+
+.vidro::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  padding: 1.25px;
+  border-radius: inherit;
+  background: linear-gradient(
+    155deg,
+    rgb(255 255 255 / var(--brilho)),
+    rgb(255 255 255 / 0.08) 34%,
+    rgb(255 255 255 / 0.05) 62%,
+    rgb(255 255 255 / calc(var(--brilho) * 0.8))
+  );
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  pointer-events: none;
+}
+
+.vidro-marinho {
+  --tom: 8 38 98;
+  --opaco: 0.84;
+  --brilho: 0.85;
+  --reflexo: 0.24;
+  color: #fff;
+}
+
+/* Sobre seções escuras, o vidro escurece e o conteúdo clareia. */
+.vidro-noite {
+  --tom: 24 29 38;
+  --opaco: 0.34;
+  --brilho: 0.55;
+  --reflexo: 0.13;
+  --foco: #fff;
+  color: #fff;
+}
+
+/* Botões claros: mais brancos que os painéis, para se destacarem. */
+.botao-claro.vidro {
+  --opaco: 0.62;
+}
+
+.botao-branco.vidro {
+  --opaco: 0.8;
+}
+
+@media (hover: hover) {
+  .botao.vidro:hover {
+    background: rgb(255 255 255 / 0.82);
+  }
+  .botao.vidro-marinho:hover {
+    background: rgb(8 38 98 / 0.96);
+  }
+}
+
+/* Quem pede menos transparência no sistema recebe vidro quase fechado. */
+@media (prefers-reduced-transparency: reduce) {
+  .vidro {
+    --opaco: 0.88;
+  }
+}
+
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .vidro {
+    --opaco: 0.93;
+  }
+}
+
 /* ---- Abertura ----------------------------------------------------------
-   Duas camadas idênticas de título. A de cima é recortada na forma da
-   janela e leva a foto e o texto branco; a de baixo é papel e tinta. */
+   Título e janela ficam lado a lado (ou um sobre o outro, no celular),
+   sem se cruzar: o texto tem sempre uma cor só. */
 .abertura {
   position: relative;
-  --t: 11.7vw;
+  --t: 11.9vw;
   --topo: 6.4rem;
-  --recuo: 0px;
-  --respiro: 0.42em;
   /* janela: topo, direita, base, esquerda */
-  --j: calc(var(--topo) + var(--t) * 2.02) var(--margem) 0 27vw;
+  --j: calc(var(--topo) + var(--t) * 3.88 + 1.5rem) var(--margem) 0 var(--margem);
+  --raio: 28vw / 26vw;
 }
 
 .abertura-palco {
   position: relative;
-  height: max(25.5rem, 58svh);
-}
-
-.abertura-camada {
-  position: absolute;
-  inset: 0;
+  height: max(calc(var(--topo) + var(--t) * 3.88 + 12.5rem), 66svh);
 }
 
 .abertura-titulo {
@@ -221,17 +304,10 @@ summary:focus-visible {
   display: block;
 }
 
-.abertura-titulo span:nth-child(n + 3) {
-  margin-left: var(--recuo);
-}
-
-.abertura-titulo span:nth-child(3) {
-  margin-top: var(--respiro);
-}
-
 .abertura-janela {
-  color: #fff;
-  clip-path: inset(var(--j) round 34vw / 30vw);
+  position: absolute;
+  inset: 0;
+  clip-path: inset(var(--j) round var(--raio));
   animation: abrir 1.5s 0.1s var(--saida) backwards;
 }
 
@@ -245,16 +321,9 @@ summary:focus-visible {
   animation: assentar 2.2s 0.1s var(--saida) backwards;
 }
 
-.abertura-foto::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: rgb(14 20 32 / 0.28);
-}
-
 @keyframes abrir {
   from {
-    clip-path: inset(48% 24% 48% 48% round 34vw / 30vw);
+    clip-path: inset(var(--j-fechada, 72% 30% 12% 30%) round var(--raio));
   }
 }
 
@@ -262,6 +331,16 @@ summary:focus-visible {
   from {
     transform: scale(1.35);
   }
+}
+
+.abertura-preco {
+  --opaco: 0.6;
+  position: absolute;
+  bottom: 0.9rem;
+  left: var(--margem);
+  padding: 0.8rem 1.35rem 0.9rem;
+  border-radius: 1.6rem;
+  line-height: 1.15;
 }
 
 .abertura-apoio {
@@ -272,44 +351,37 @@ summary:focus-visible {
   .abertura {
     --t: 10.6vw;
     --topo: 7rem;
-    /* 3.08 = largura de "A gente p" em unidades do título: a borda da
-       janela corta sempre o mesmo ponto, em qualquer tela. */
-    --recuo: calc(48vw - var(--margem) - var(--t) * 3.08);
-    --respiro: 0px;
-    --j: 7rem var(--margem) 0 48vw;
   }
-  .abertura-palco {
-    height: 64svh;
-  }
-  .abertura-janela {
-    clip-path: inset(var(--j) round 22vw / 20vw);
+  .abertura-preco {
+    bottom: 2rem;
   }
 }
 
 @media (min-width: 1024px) {
   .abertura {
     height: clamp(38rem, 100svh, 78rem);
-    --t: min(7.55vw, 14svh);
-    --topo: clamp(6.2rem, 14.5svh, 11rem);
-    --recuo: calc(55.5vw - var(--margem) - var(--t) * 3.08);
-    --j: 5.6rem 15.5vw 2.6rem 55.5vw;
+    --t: min(7.4vw, 14svh);
+    --topo: clamp(6.4rem, 15svh, 11rem);
+    --esquerda: max(60vw, calc(100vw - var(--margem) - 80svh));
+    --j: 5.9rem var(--margem) 2.6rem var(--esquerda);
+    --j-fechada: 44% 14% 44% 74%;
+    --raio: min(17vw, 34svh) / min(16vw, 32svh);
   }
   .abertura-palco {
     position: absolute;
     inset: 0;
     height: auto;
   }
-  .abertura-janela {
-    clip-path: inset(var(--j) round 14.4vw / 13.5vw);
-  }
   .abertura-apoio {
     position: absolute;
-    inset: auto var(--margem) 2.6rem;
+    inset: auto auto 2.6rem var(--margem);
     padding: 0;
-    pointer-events: none;
   }
-  .abertura-apoio > * {
-    pointer-events: auto;
+  .abertura-preco {
+    bottom: 15svh;
+    left: calc(var(--esquerda) - 5.5vw);
+    padding: 1.1rem 1.7rem 1.2rem;
+    border-radius: 2rem;
   }
 }
 
@@ -357,10 +429,10 @@ summary:focus-visible {
 }
 
 .etapas-visor {
-  --janela: 62vw;
-  --raio: 31vw / 29vw;
-  --numero: min(66vw, 40svh);
-  --numero-x: 42vw;
+  --janela: 58vw;
+  --raio: 29vw / 27vw;
+  --numero: min(41vw, 30svh);
+  --numero-x: 62vw;
   position: relative;
   height: 100%;
 }
@@ -454,8 +526,8 @@ summary:focus-visible {
   .etapas-visor {
     --janela: 26vw;
     --raio: 13vw / 12.4vw;
-    --numero: min(27vw, 52svh);
-    --numero-x: 17.5vw;
+    --numero: min(23vw, 46svh);
+    --numero-x: 28vw;
     --altura: min(78svh, 52vw);
     position: sticky;
     top: calc((100svh - var(--altura)) / 2);

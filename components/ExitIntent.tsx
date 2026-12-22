@@ -49,7 +49,7 @@ export default function ExitIntent() {
 
   return (
     <div
-      className="fixed inset-0 z-[80] flex items-center justify-center bg-ink/60 p-4"
+      className="fixed inset-0 z-[80] flex items-center justify-center bg-ink/25 p-4"
       role="dialog"
       aria-modal="true"
       aria-labelledby="exit-title"
@@ -57,13 +57,13 @@ export default function ExitIntent() {
         if (event.target === event.currentTarget) setShow(false);
       }}
     >
-      <div className="relative w-full max-w-md bg-bg p-9">
+      <div className="vidro w-full max-w-md rounded-[2.25rem] p-9 [--opaco:0.68]!">
         <button
           type="button"
           autoFocus
           onClick={() => setShow(false)}
           aria-label="Fechar"
-          className="absolute right-5 top-5 flex h-10 w-10 cursor-pointer items-center justify-center rounded-full text-ink transition-colors hover:bg-fog"
+          className="vidro !absolute right-5 top-5 flex h-10 w-10 cursor-pointer items-center justify-center rounded-full"
         >
           <X size={18} aria-hidden="true" />
         </button>
