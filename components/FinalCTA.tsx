@@ -15,7 +15,7 @@ export default function FinalCTA() {
           className="object-cover object-[46%_60%]"
         />
         <div className="absolute inset-0 bg-[#0b1119]/35" />
-        <div className="final-texto relative flex w-full flex-col gap-9 px-[var(--margem)] pb-28 pt-24 md:gap-[3.2vw] md:pb-[3.5vw] md:pt-[7vw]">
+        <div className="final-texto relative flex w-full flex-col gap-9 px-[var(--margem)] pb-28 pt-28 md:gap-[3.2vw] md:pb-[3.5vw] md:pt-[max(7vw,7rem)]">
           <h2 className="t-monumental max-w-[9.6em] text-[clamp(2.9rem,7.3vw,9.6rem)]">
             Seu próximo destino começa com os primeiros passos.
           </h2>

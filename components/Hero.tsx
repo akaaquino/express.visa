@@ -33,14 +33,18 @@ export default function Hero() {
             <Linhas />
           </p>
         </div>
+
+        <p className="abertura-preco vidro">
+          <span className="block text-[clamp(1.5rem,2.1vw,2.5rem)] font-medium tracking-[-0.035em]">
+            {siteConfig.price}
+          </span>
+          <span className="text-[0.9375rem] text-ink/75">por formulário</span>
+        </p>
       </div>
 
       <div className="abertura-apoio flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
         <div>
           <p className="t-corpo max-w-[27rem] lg:max-w-[29rem] lg:text-balance">{variant.subheadline}</p>
-          <p className="mt-4 text-lg font-medium lg:hidden">
-            {siteConfig.price} por formulário
-          </p>
           <div className="mt-6 flex flex-col gap-5 sm:flex-row sm:items-center sm:gap-7 lg:mt-7">
             <WhatsAppLink location="hero">{variant.cta}</WhatsAppLink>
             <a href="#sobre" className="elo self-center">
@@ -48,12 +52,6 @@ export default function Hero() {
             </a>
           </div>
         </div>
-        <p className="hidden text-right leading-tight lg:block">
-          <span className="block text-[clamp(1.4rem,1.9vw,2.2rem)] font-medium tracking-[-0.03em]">
-            {siteConfig.price}
-          </span>
-          <span className="text-muted">por formulário</span>
-        </p>
       </div>
     </section>
   );

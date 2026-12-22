@@ -36,6 +36,8 @@ footer, metadados, schema.org, páginas legais) lê daqui. O logo usado
 - **Movimento:** CSS guiado pela rolagem (`animation-timeline`). Com
   "reduzir movimento" ligado no sistema, só esmaecimentos. Em
   navegadores sem suporte, `components/ScrollEffects.tsx` faz o mesmo.
+- **Vidro:** classes `.vidro` e `.vidro-marinho` em `globals.css`; ajuste a
+  transparência em `--opaco`.
 - **Logos:** `public/logo.svg` (azul) e `public/logo-branca.svg` (branca).
 
 ### Fotografias
@@ -59,7 +61,7 @@ Identificadores, para localizar a origem:
 ## Estrutura da página
 
 ```
-Header        — transparente no topo, some ao descer, volta ao subir
+Header        — barra de vidro flutuante
 Hero          — título atravessando a janela, preço e botões
 Problem       — campos reais do DS-160 que viram português ao rolar
 HowItWorks    — cinco etapas; a janela troca de foto e número

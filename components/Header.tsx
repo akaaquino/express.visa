@@ -16,24 +16,40 @@ const navItems = [
 export default function Header() {
   const isHome = usePathname() === "/";
   const [open, setOpen] = useState(false);
-  const [solid, setSolid] = useState(false);
-  const [hidden, setHidden] = useState(false);
+  const [night, setNight] = useState(false);
 
-  // Transparente no topo; some ao descer e volta, sólido, ao subir.
+  // Como no iPhone, o vidro se adapta ao que está atrás da barra.
   useEffect(() => {
-    let last = window.scrollY;
-    const onScroll = () => {
-      const y = window.scrollY;
-      setSolid(y > 24);
-      if (Math.abs(y - last) > 6) {
-        setHidden(y > last && y > 320);
-        last = y;
-      }
+    let frame = 0;
+    const measure = () => {
+      frame = 0;
+      const vh = window.innerHeight;
+      setNight(
+        [...document.querySelectorAll("main .escuro")].some((section) => {
+          const { top, bottom, height } = section.getBoundingClientRect();
+          // A chamada final começa como janela sobre papel claro: só conta
+          // como escura depois que a foto alcança o topo da tela.
+          const extra = height - vh;
+          const opening =
+            section.classList.contains("final") && extra > vh * 0.2;
+          return top < (opening ? -extra * 0.5 : 40) && bottom > 40;
+        })
+      );
     };
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
+    const schedule = () => {
+      if (!frame) frame = requestAnimationFrame(measure);
+    };
+    measure();
+    window.addEventListener("scroll", schedule, { passive: true });
+    window.addEventListener("resize", schedule);
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", schedule);
+      window.removeEventListener("resize", schedule);
+    };
+  }, [isHome]);
+
+  const dark = isHome && night && !open;
 
   useEffect(() => {
     if (!open) return;
@@ -53,12 +69,12 @@ export default function Header() {
   const to = (hash: string) => (isHome ? hash : `/${hash}`);
 
   return (
-    <header
-      className={`fixed inset-x-0 top-0 z-50 transition-[transform,background-color] duration-500 focus-within:translate-y-0 ${
-        hidden && !open ? "-translate-y-full" : ""
-      } ${solid || open ? "bg-bg" : ""}`}
-    >
-      <div className="relative z-10 grid h-16 grid-cols-[1fr_auto] items-center px-[var(--margem)] lg:h-[4.5rem] lg:grid-cols-[1fr_auto_1fr]">
+    <header className="fixed inset-x-0 top-0 z-50 px-3 pt-3 lg:px-[calc(var(--margem)-1.4rem)]">
+      <div
+        className={`vidro relative z-10 grid h-14 grid-cols-[1fr_auto] items-center rounded-full px-[1.4rem] transition-colors duration-500 lg:grid-cols-[1fr_auto_1fr] ${
+          dark ? "vidro-noite" : ""
+        }`}
+      >
         <a
           href={isHome ? "#top" : "/"}
           onClick={() => setOpen(false)}
@@ -66,7 +82,7 @@ export default function Header() {
           className="justify-self-start"
         >
           <Image
-            src="/logo.svg"
+            src={dark ? "/logo-branca.svg" : "/logo.svg"}
             alt=""
             width={172}
             height={28}
@@ -107,7 +123,7 @@ export default function Header() {
       <div
         id="mobile-menu"
         inert={!open}
-        className={`fixed inset-0 flex h-dvh flex-col justify-between bg-bg px-[var(--margem)] pb-8 pt-28 transition-[opacity,visibility] duration-500 lg:hidden ${
+        className={`-inset-10 vidro !fixed flex flex-col justify-between px-[calc(2.5rem+var(--margem))] pb-[4.5rem] pt-[9.5rem] [--opaco:0.7]! transition-[opacity,visibility] duration-500 lg:hidden ${
           open ? "visible opacity-100" : "invisible opacity-0"
         }`}
       >
@@ -126,7 +142,7 @@ export default function Header() {
             </a>
           ))}
         </nav>
-        <WhatsAppLink location="header_mobile" className="w-full">
+        <WhatsAppLink location="header_mobile" variant="glass" className="w-full">
           Quero preencher meu DS-160
         </WhatsAppLink>
       </div>

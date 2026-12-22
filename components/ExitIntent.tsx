@@ -49,7 +49,7 @@ export default function ExitIntent() {
 
   return (
     <div
-      className="fixed inset-0 z-[80] flex items-center justify-center bg-ink/60 p-4"
+      className="fixed inset-0 z-[80] flex items-center justify-center bg-ink/25 p-4"
       role="dialog"
       aria-modal="true"
       aria-labelledby="exit-title"
@@ -57,7 +57,7 @@ export default function ExitIntent() {
         if (event.target === event.currentTarget) setShow(false);
       }}
     >
-      <div className="relative w-full max-w-md bg-bg p-9">
+      <div className="vidro w-full max-w-md rounded-[2.25rem] p-9 [--opaco:0.68]!">
         <button
           type="button"
           autoFocus

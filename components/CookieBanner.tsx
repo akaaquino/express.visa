@@ -30,8 +30,8 @@ export default function CookieBanner() {
   return (
     <section
       aria-label="Aviso de cookies"
-      className="fixed inset-x-0 bottom-0 z-[70] flex items-center gap-4 bg-ink py-3 outline-1 outline-white/20 pl-5 pr-3 text-bg sm:left-auto sm:right-[var(--margem)] sm:bottom-[var(--margem)] lg:max-xl:bottom-32 xl:right-[12.5vw] sm:rounded-full sm:py-2 sm:pl-6 sm:pr-2"
-      style={{ paddingBottom: "max(0.5rem, env(safe-area-inset-bottom))" }}
+      className="vidro !fixed inset-x-3 bottom-3 z-[70] flex items-center gap-3 rounded-full py-2 pl-6 pr-2 text-ink [--opaco:0.78]! sm:left-auto sm:right-[var(--margem)] sm:bottom-[var(--margem)] lg:max-xl:bottom-32 xl:right-[12.5vw]"
+      style={{ marginBottom: "env(safe-area-inset-bottom)" }}
     >
       <p className="flex-1 text-sm leading-snug">
         Podemos usar cookies de análise e marketing?
@@ -40,14 +40,14 @@ export default function CookieBanner() {
         <button
           type="button"
           onClick={() => choose("rejected")}
-          className="min-h-11 cursor-pointer rounded-full px-3 text-sm font-medium text-bg underline decoration-bg/40 underline-offset-4 hover:decoration-bg"
+          className="min-h-11 cursor-pointer rounded-full px-3 text-sm font-medium text-ink underline decoration-ink/40 underline-offset-4 hover:decoration-ink"
         >
           Recusar
         </button>
         <button
           type="button"
           onClick={() => choose("accepted")}
-          className="min-h-11 cursor-pointer rounded-full bg-bg px-5 text-sm font-medium text-ink transition-colors hover:bg-border"
+          className="min-h-11 cursor-pointer rounded-full bg-navy px-5 text-sm font-medium text-white transition-colors hover:bg-ink"
         >
           Aceitar
         </button>
