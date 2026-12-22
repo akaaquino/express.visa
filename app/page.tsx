@@ -1,9 +1,7 @@
 import Header from "@/components/Header";
 import Hero from "@/components/Hero";
 import Problem from "@/components/Problem";
-import Comparison from "@/components/Comparison";
 import HowItWorks from "@/components/HowItWorks";
-import Included from "@/components/Included";
 import Pricing from "@/components/Pricing";
 import FullService from "@/components/FullService";
 import Trust from "@/components/Trust";
@@ -20,9 +18,7 @@ export default function Home() {
       <main>
         <Hero />
         <Problem />
-        <Comparison />
         <HowItWorks />
-        <Included />
         <Pricing />
         <FullService />
         <Trust />

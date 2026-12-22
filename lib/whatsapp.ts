@@ -1,5 +1,4 @@
 import { siteConfig, whatsappMessages, WhatsappMessageKey } from "@/config/site";
-import { getWhatsappOriginLabel } from "./utm";
 
 /**
  * Monta o link do WhatsApp com mensagem pré-preenchida. Quando o
@@ -7,17 +6,20 @@ import { getWhatsappOriginLabel } from "./utm";
  * Ads), anexa discretamente uma linha de origem — sem UTMs, URLs ou
  * termos técnicos na mensagem que o cliente vê.
  *
+ * A origem só existe no navegador, por isso é recebida como parâmetro
+ * (ver WhatsAppLink): lida aqui, ela se perdia no HTML gerado no servidor.
+ *
  * Uso: getWhatsappUrl("family") ou getWhatsappUrl("Mensagem customizada")
  */
 export function getWhatsappUrl(
-  messageKeyOrText: WhatsappMessageKey | string = "default"
+  messageKeyOrText: WhatsappMessageKey | string = "default",
+  originLabel: string | null = null
 ): string {
   const baseMessage =
     messageKeyOrText in whatsappMessages
       ? whatsappMessages[messageKeyOrText as WhatsappMessageKey]
       : messageKeyOrText;
 
-  const originLabel = getWhatsappOriginLabel();
   const message = originLabel
     ? `${baseMessage}\n\nOrigem: ${originLabel}`
     : baseMessage;

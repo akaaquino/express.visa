@@ -1,90 +1,97 @@
 "use client";
 
 import { Plus } from "lucide-react";
-import Reveal from "./Reveal";
+import { siteConfig } from "@/config/site";
 import SectionViewTracker from "./SectionViewTracker";
 import { analytics } from "@/lib/analytics";
 
-const faqs = [
+const onView = () => analytics.viewFaq();
+
+const link =
+  "font-medium text-navy underline decoration-navy/35 decoration-1 underline-offset-4 hover:decoration-navy";
+
+const faqs: { question: string; answer: React.ReactNode }[] = [
   {
-    question: "Preciso saber inglês para preencher o DS-160?",
+    question: "Preciso saber inglês?",
     answer:
-      "Não. Você fornece as informações em português, no nosso questionário, e nós realizamos o preenchimento do DS-160 no idioma exigido.",
+      "Não. Você responde ao nosso questionário em português e nós preenchemos o DS-160 em inglês.",
   },
   {
     question: "Quanto custa?",
-    answer:
-      "R$ 350,00 por formulário, pagamento único. O valor não inclui assessoria completa, agendamento ou preparação para entrevista.",
+    answer: `${siteConfig.price} por formulário, em pagamento único. A taxa consular do visto é paga à parte.`,
   },
   {
-    question: "Quais informações preciso fornecer?",
+    question: "Quais informações vou precisar informar?",
     answer:
-      "Dados pessoais, familiares, profissionais e informações sobre a viagem pretendida. Nosso questionário organiza tudo isso por assunto, de forma simples.",
+      "Dados pessoais, familiares e profissionais, além de informações sobre a viagem. O questionário separa tudo por assunto.",
   },
   {
-    question: "Quanto tempo leva o preenchimento?",
+    question: "Quanto tempo leva?",
     answer:
-      "Depende de quando você nos envia as informações completas. Assim que recebemos tudo, organizamos e preenchemos o formulário em poucos dias úteis.",
+      "Depende de quando você envia as respostas completas. Com tudo em mãos, preenchemos o formulário em poucos dias úteis.",
   },
   {
-    question: "Vocês fazem o formulário para famílias?",
+    question: "Vocês atendem famílias?",
     answer:
-      "Sim. Cada pessoa precisa de um DS-160 individual, incluindo crianças. Consulte condições especiais para múltiplos formulários da mesma família.",
+      "Sim. Cada pessoa precisa de um DS-160 individual, inclusive crianças. Consulte as condições para mais de um formulário.",
   },
   {
-    question: "Posso contratar somente o preenchimento?",
-    answer:
-      "Sim. Esse é exatamente o nosso serviço principal: o preenchimento do DS-160, sem exigir a contratação de uma assessoria completa.",
+    question: "Posso preencher o DS-160 sozinho?",
+    answer: (
+      <>
+        Pode. O formulário está disponível sem custo no{" "}
+        <a
+          href={siteConfig.officialFormUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          className={link}
+        >
+          site oficial do governo dos Estados Unidos
+        </a>
+        . O que você contrata aqui é o nosso trabalho de preenchimento.
+      </>
+    ),
   },
   {
-    question: "O serviço inclui o agendamento?",
+    question: "O agendamento da entrevista está incluso?",
     answer:
-      "Não. Este serviço é exclusivo para o preenchimento do DS-160. O agendamento de entrevista é feito separadamente pelo próprio solicitante.",
+      "Não. Depois de receber a confirmação do DS-160, você mesmo paga a taxa e agenda a entrevista. Se quiser ajuda nessas etapas, pergunte pela assessoria completa.",
   },
   {
     question: "Vocês garantem a aprovação do visto?",
     answer:
-      "Nenhuma empresa pode garantir a aprovação do visto. A decisão sobre a concessão do visto é de responsabilidade das autoridades competentes dos Estados Unidos.",
-  },
-  {
-    question: "O que acontece depois que o DS-160 é finalizado?",
-    answer:
-      "Você revisa as informações preenchidas, confirma que estão corretas e recebe a confirmação do formulário para usar nos próximos passos, como pagamento da taxa e agendamento da entrevista.",
+      "Não, e nenhuma empresa pode garantir. Quem decide são as autoridades dos Estados Unidos.",
   },
 ];
 
 export default function FAQ() {
   return (
-    <section id="duvidas" className="py-20 md:py-28">
-      <div className="mx-auto max-w-3xl px-5 md:px-8">
-        <SectionViewTracker onView={() => analytics.viewFaq()} />
+    <section id="duvidas" className="px-5 pb-24 md:px-8 md:pb-40">
+      <SectionViewTracker onView={onView} />
 
-        <Reveal>
-          <h2 className="font-display text-2xl font-semibold tracking-tight text-navy sm:text-3xl">
-            Perguntas frequentes
-          </h2>
-        </Reveal>
+      <div className="grid gap-10 lg:grid-cols-[1fr_2fr] lg:gap-8">
+        <h2 className="text-4xl font-medium leading-[1.05] tracking-[-0.035em] text-navy md:text-6xl">
+          Dúvidas
+        </h2>
 
-        <Reveal className="mt-10">
-          <div className="divide-y divide-border border-t border-border">
-            {faqs.map((faq) => (
-              <details key={faq.question} className="group py-5">
-                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-[15px] font-medium text-ink marker:content-none">
-                  {faq.question}
-                  <Plus
-                    size={18}
-                    strokeWidth={1.8}
-                    className="shrink-0 text-navy transition-transform duration-200 group-open:rotate-45"
-                    aria-hidden="true"
-                  />
-                </summary>
-                <p className="mt-3 text-[14px] leading-relaxed text-ink/75">
-                  {faq.answer}
-                </p>
-              </details>
-            ))}
-          </div>
-        </Reveal>
+        <div className="border-b border-border">
+          {faqs.map((faq) => (
+            <details key={faq.question} className="group border-t border-border">
+              <summary className="flex cursor-pointer list-none items-center justify-between gap-6 py-6 text-xl font-medium leading-snug tracking-[-0.015em] text-navy md:text-2xl [&::-webkit-details-marker]:hidden">
+                {faq.question}
+                <Plus
+                  size={24}
+                  strokeWidth={1.5}
+                  className="shrink-0 transition-transform duration-200 group-open:rotate-45"
+                  aria-hidden="true"
+                />
+              </summary>
+              <p className="max-w-[40rem] pb-8 text-lg leading-relaxed text-muted">
+                {faq.answer}
+              </p>
+            </details>
+          ))}
+        </div>
       </div>
     </section>
   );

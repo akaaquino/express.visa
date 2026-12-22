@@ -12,17 +12,17 @@ export default function TermosPage() {
   return (
     <>
       <Header />
-      <main className="mx-auto max-w-3xl px-5 py-16 md:px-8 md:py-20">
-        <h1 className="font-display text-3xl font-semibold tracking-tight text-navy">
+      <main className="mx-auto max-w-3xl px-5 pb-20 pt-32 md:px-8 md:pb-28 md:pt-40">
+        <h1 className="text-4xl font-medium tracking-tight text-navy md:text-5xl">
           Termos de Uso
         </h1>
-        <p className="mt-3 text-[13px] text-muted">
+        <p className="mt-3 text-sm text-muted">
           Última atualização: [DATA]
         </p>
 
-        <div className="mt-10 space-y-9 text-[14.5px] leading-relaxed text-ink/85">
+        <div className="mt-10 space-y-9 text-base leading-relaxed text-ink/85">
           <section>
-            <h2 className="font-display text-lg font-semibold text-navy">
+            <h2 className="text-xl font-medium text-navy">
               1. Sobre o serviço
             </h2>
             <p className="mt-3">
@@ -35,7 +35,7 @@ export default function TermosPage() {
           </section>
 
           <section>
-            <h2 className="font-display text-lg font-semibold text-navy">
+            <h2 className="text-xl font-medium text-navy">
               2. Responsabilidade sobre as informações
             </h2>
             <p className="mt-3">
@@ -48,7 +48,7 @@ export default function TermosPage() {
           </section>
 
           <section>
-            <h2 className="font-display text-lg font-semibold text-navy">
+            <h2 className="text-xl font-medium text-navy">
               3. Nenhuma garantia de aprovação
             </h2>
             <p className="mt-3">
@@ -61,7 +61,7 @@ export default function TermosPage() {
           </section>
 
           <section>
-            <h2 className="font-display text-lg font-semibold text-navy">
+            <h2 className="text-xl font-medium text-navy">
               4. Escopo do serviço
             </h2>
             <p className="mt-3">
@@ -74,7 +74,7 @@ export default function TermosPage() {
           </section>
 
           <section>
-            <h2 className="font-display text-lg font-semibold text-navy">
+            <h2 className="text-xl font-medium text-navy">
               5. Pagamento
             </h2>
             <p className="mt-3">
@@ -88,7 +88,7 @@ export default function TermosPage() {
           </section>
 
           <section>
-            <h2 className="font-display text-lg font-semibold text-navy">
+            <h2 className="text-xl font-medium text-navy">
               6. Contato
             </h2>
             <p className="mt-3">

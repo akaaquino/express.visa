@@ -1,74 +1,75 @@
+import { siteConfig } from "@/config/site";
 import { WhatsAppLink } from "./WhatsAppButton";
-import Reveal from "./Reveal";
 
 const steps = [
   {
-    number: "01",
-    title: "Contrate.",
-    description: "Escolha o serviço e fale com a gente pelo WhatsApp.",
+    title: "Chame no WhatsApp",
+    description: "Tire suas dúvidas e contrate o preenchimento.",
+    who: "Você",
   },
   {
-    number: "02",
-    title: "Responda.",
-    description: "Receba nosso questionário, organizado e em português.",
+    title: "Responda ao questionário",
+    description: "Perguntas em português, organizadas por assunto. No seu tempo.",
+    who: "Você",
   },
   {
-    number: "03",
-    title: "Envie.",
-    description: "Forneça as informações necessárias, no seu tempo.",
+    title: "Preenchemos o DS-160",
+    description: "Passamos suas respostas para o formulário, em inglês.",
+    who: siteConfig.brandName,
   },
   {
-    number: "04",
-    title: "Nós preenchemos.",
-    description: "Nossa equipe realiza o preenchimento do DS-160.",
+    title: "Confira tudo",
+    description: "Nada é finalizado sem a sua revisão.",
+    who: "Você",
   },
   {
-    number: "05",
-    title: "Você revisa.",
-    description: "Nada é finalizado sem a sua conferência.",
+    title: "Receba a confirmação",
+    description: "É o comprovante do DS-160, usado para agendar a entrevista.",
+    who: siteConfig.brandName,
   },
 ];
 
 export default function HowItWorks() {
   return (
-    <section id="como-funciona" className="py-20 md:py-28">
-      <div className="mx-auto max-w-6xl px-5 md:px-8">
-        <Reveal>
-          <h2 className="font-display text-2xl font-semibold tracking-tight text-navy sm:text-3xl">
-            Simples do começo ao fim.
-          </h2>
-        </Reveal>
+    <section id="como-funciona" className="bg-fog px-5 py-24 md:px-8 md:py-32">
+      <h2 className="text-5xl font-medium tracking-[-0.045em] text-navy md:text-8xl">
+        Como funciona
+      </h2>
 
-        <Reveal className="mt-14">
-          <ol className="grid gap-x-8 gap-y-10 md:grid-cols-5">
-            {steps.map((step) => (
-              <li key={step.number} className="relative pl-0">
-                <div className="flex items-center gap-3 md:block">
-                  <span className="font-display text-sm font-semibold text-blue">
-                    {step.number}
-                  </span>
-                  <span
-                    className="hidden h-px flex-1 bg-border md:mt-3 md:block"
-                    aria-hidden="true"
-                  />
-                </div>
-                <h3 className="mt-3 text-[15px] font-medium leading-snug text-ink">
-                  {step.title}
-                </h3>
-                <p className="mt-2 text-[13.5px] leading-relaxed text-muted">
-                  {step.description}
-                </p>
-              </li>
-            ))}
-          </ol>
-        </Reveal>
+      <ol className="mt-14 md:mt-24">
+        {steps.map((step, i) => (
+          <li
+            key={step.title}
+            className="grid grid-cols-[3.25rem_1fr] items-baseline border-t border-navy/15 py-7 md:grid-cols-[1fr_2fr_2fr_7rem] md:gap-x-8 md:py-9"
+          >
+            <span className="text-4xl font-normal leading-none tracking-[-0.05em] text-navy/55 md:text-6xl">
+              {i + 1}
+            </span>
+            <h3 className="text-2xl font-medium leading-tight tracking-[-0.025em] text-navy md:text-[2rem]">
+              {step.title}
+            </h3>
+            <p className="col-start-2 mt-2 max-w-[26rem] text-base leading-relaxed text-muted md:col-start-auto md:mt-0 md:text-lg md:leading-snug">
+              {step.description}
+            </p>
+            <p className="col-start-2 mt-4 md:col-start-auto md:mt-0 md:text-right">
+              <span
+                className={`inline-block rounded-full px-3.5 py-1.5 text-sm font-medium ${
+                  step.who === siteConfig.brandName
+                    ? "bg-navy text-white"
+                    : "bg-white text-navy"
+                }`}
+              >
+                <span className="sr-only">Quem faz: </span>
+                {step.who}
+              </span>
+            </p>
+          </li>
+        ))}
+      </ol>
 
-        <Reveal className="mt-12">
-          <WhatsAppLink location="how_it_works" messageKey="default">
-            Quero começar
-          </WhatsAppLink>
-        </Reveal>
-      </div>
+      <WhatsAppLink location="how_it_works" className="mt-8 w-full sm:w-auto">
+        Quero começar
+      </WhatsAppLink>
     </section>
   );
 }

@@ -11,6 +11,7 @@
 // não foram carregados — nunca quebram a navegação ou os botões.
 // ---------------------------------------------------------------------------
 
+import { trackingConfig } from "@/config/site";
 import { getStoredUtm } from "./utm";
 
 type EventName =
@@ -114,6 +115,20 @@ export const analytics = {
       device: getDeviceType(),
     };
     trackEvent("click_whatsapp", payload);
+
+    // Conversão do Google Ads. Exige o ID e o rótulo da conversão nas
+    // variáveis de ambiente; sem eles, nada é enviado.
+    const { googleAdsId, googleAdsConversionLabel } = trackingConfig;
+    if (
+      googleAdsId &&
+      googleAdsConversionLabel &&
+      isBrowser() &&
+      typeof window.gtag === "function"
+    ) {
+      window.gtag("event", "conversion", {
+        send_to: `${googleAdsId}/${googleAdsConversionLabel}`,
+      });
+    }
 
     // Sinaliza como lead para o Meta Pixel, além do evento customizado
     // acima — ajuda a otimização de campanhas no Meta Ads.

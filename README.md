@@ -26,31 +26,37 @@ footer, metadados, schema.org, páginas legais) lê daqui. O logo usado
 é `public/logo.svg` (o SVG oficial da VISTOGO, com o wordmark e o
 ícone globo/avião em navy).
 
+## Identidade visual
+
+A forma que se repete é a **janela de avião** (`.janela` em
+`app/globals.css`): preço na abertura, retrato e chamada final. Fonte
+única, Instrument Sans (`app/fonts`). Cores nos tokens de `globals.css`.
+
+- `public/logo.svg` (azul) e `public/logo-branca.svg` (branca), vetores
+- `app/icon.svg`, `favicon.ico` e `apple-icon.png`: ícone do globo
+- `public/images/ceu-*.jpg`: imagens feitas para o site, sem licença de
+  terceiros
+- `app/opengraph-image.jpg`: imagem de compartilhamento
+
 ## Estrutura da página
 
 ```
-Header
-Hero              — headline + preço + CTA principal
-Problem           — dores específicas do preenchimento
-Comparison        — "sozinho" vs "com a nossa equipe"
-HowItWorks        — 5 passos
-Included          — o que está incluso no serviço
-Pricing           — "Só precisa do DS-160?" + R$ 350,00
-FullService       — upsell de assessoria completa (menor, secundário)
-Trust             — quem está por trás do atendimento (placeholders reais)
-Testimonials      — só exibe depoimentos reais; sem eles, mostra um
-                    bloco de confiança neutro (nunca placeholder falso)
-FAQ               — objeções principais
+Header            — transparente sobre o céu, branco ao rolar
+Hero              — título, preço na janela, botão e a marca em destaque
+Problem           — por que contratar só o preenchimento
+HowItWorks        — 5 passos, com quem faz cada um
+Pricing           — preço, o que está e o que não está incluso
+FullService       — assessoria completa (secundário)
+Trust             — Anna Clara
+Testimonials      — só aparece quando houver depoimentos reais
+FAQ
 FinalCTA
-Footer
-WhatsAppFixedBar  — barra fixa mobile
+Footer            — avisos: empresa privada, sem garantia de visto
+WhatsAppFixedBar  — barra fixa no celular, depois da abertura
 ```
 
-Canadá e México foram removidos da comunicação principal — a página é
-exclusivamente sobre visto americano. `components/Destinations.tsx` e
-os dados em `config/site.ts` (`destinations`, mensagens `canada`/
-`mexico`) continuam no projeto, não usados, prontos para futuras
-páginas `/canada` e `/mexico`.
+`Destinations`, `Audience`, `ValueProof` e `HeroVisual` continuam no
+projeto sem uso.
 
 ## Variáveis de ambiente (todas opcionais)
 
@@ -59,6 +65,7 @@ Ver `.env.example`. Sem elas, o site funciona normal, só sem tracking:
 ```
 NEXT_PUBLIC_GA_ID              Google Analytics 4 (G-XXXXXXXXXX)
 NEXT_PUBLIC_GOOGLE_ADS_ID       Google Ads (AW-XXXXXXXXX)
+NEXT_PUBLIC_GOOGLE_ADS_CONVERSION_LABEL  Rótulo da conversão de clique no WhatsApp
 NEXT_PUBLIC_META_PIXEL_ID       Meta Pixel (só os dígitos)
 ```
 
@@ -109,14 +116,10 @@ git push
 
 ## Pendências antes de publicar
 
-- Cadastrar as variáveis de ambiente de tracking na Vercel (opcional).
-- Substituir `[INSTAGRAM]` (Instagram da marca, no footer) em
-  `config/site.ts` — diferente do Instagram pessoal já configurado em
-  `trustProfile`.
-- Preencher foto, nome, cargo e experiência real em `trustProfile`
-  (`config/site.ts`) — o Instagram (@annaclaracandrade) já está
-  configurado, faltam os demais campos.
-- Adicionar depoimentos reais ao array `testimonials` quando houver.
-- Preencher os dados jurídicos reais (razão social, CNPJ, endereço,
-  e-mail do encarregado de dados) em `app/privacidade/page.tsx` e
-  `app/termos/page.tsx`.
+- Dados jurídicos reais (razão social, CNPJ, endereço, e-mails e datas) em
+  `app/privacidade/page.tsx` e `app/termos/page.tsx`.
+- Google Ads: criar a conversão "clique no WhatsApp" e cadastrar o ID e o
+  rótulo na Vercel. Verificar antes a política de documentos
+  governamentais do Google.
+- Instagram da marca em `siteConfig.instagramUrl` (vazio = link oculto).
+- Depoimentos reais em `testimonials`.

@@ -6,29 +6,25 @@ import CookieBanner from "@/components/CookieBanner";
 import ExitIntent from "@/components/ExitIntent";
 import "./globals.css";
 
-// Fontes auto-hospedadas (variable fonts) para evitar dependência de
-// fonts.googleapis.com em tempo de build/execução.
-const inter = localFont({
-  src: "./fonts/Inter.ttf",
-  variable: "--font-inter",
+// Fonte auto-hospedada (variável, woff2 de 30 KB). A variável CSS precisa
+// ficar no <html>: os tokens de globals.css são resolvidos em :root.
+const instrument = localFont({
+  src: "./fonts/InstrumentSans.woff2",
+  variable: "--font-instrument",
+  weight: "400 700",
   display: "swap",
 });
 
-const manrope = localFont({
-  src: "./fonts/Manrope.ttf",
-  variable: "--font-manrope",
-  display: "swap",
-});
+const title = `Preenchimento do DS-160 para visto americano | ${siteConfig.brandName}`;
+const description = `Você responde em português e nós preenchemos o DS-160, o formulário do visto americano. Você confere tudo antes do envio. ${siteConfig.price} por formulário.`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.siteUrl),
-  title: "Preenchimento de DS-160 | Visto Americano",
-  description:
-    "Preenchimento profissional do DS-160 para visto americano. Atendimento online em português. Você fornece as informações e nós cuidamos do formulário. R$ 350,00.",
+  title,
+  description,
   openGraph: {
-    title: "Preenchimento de DS-160 | Visto Americano",
-    description:
-      "Preenchimento profissional do DS-160 para visto americano. Atendimento online em português. Você fornece as informações e nós cuidamos do formulário. R$ 350,00.",
+    title,
+    description,
     url: siteConfig.siteUrl,
     siteName: siteConfig.brandName,
     locale: "pt_BR",
@@ -36,16 +32,12 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Preenchimento de DS-160 | Visto Americano",
-    description:
-      "Preenchimento profissional do DS-160 para visto americano. Atendimento online em português. Você fornece as informações e nós cuidamos do formulário. R$ 350,00.",
+    title,
+    description,
   },
   robots: {
     index: true,
     follow: true,
-  },
-  icons: {
-    icon: "/favicon.ico",
   },
 };
 
@@ -64,7 +56,7 @@ const jsonLd = {
   areaServed: "BR",
   offers: {
     "@type": "Offer",
-    price: "350.00",
+    price: siteConfig.priceValue,
     priceCurrency: "BRL",
     url: siteConfig.siteUrl,
   },
@@ -76,10 +68,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="pt-BR">
-      <body
-        className={`${inter.variable} ${manrope.variable} antialiased`}
-      >
+    <html lang="pt-BR" className={instrument.variable}>
+      <body className="antialiased">
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}

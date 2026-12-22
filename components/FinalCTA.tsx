@@ -1,46 +1,45 @@
-import { siteConfig } from "@/config/site";
+import Image from "next/image";
 import { WhatsAppLink } from "./WhatsAppButton";
-import Reveal from "./Reveal";
 
 export default function FinalCTA() {
   return (
-    <section className="py-20 md:py-28">
-      <div className="mx-auto max-w-6xl px-5 md:px-8">
-        <Reveal>
-          <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-navy to-navy-soft px-6 py-16 text-center md:px-16">
-            <div
-              className="pointer-events-none absolute -right-16 -top-16 h-64 w-64 rounded-full bg-blue/25 blur-3xl"
-              aria-hidden="true"
-            />
-            <div
-              className="pointer-events-none absolute -bottom-20 -left-10 h-56 w-56 rounded-full bg-red/10 blur-3xl"
-              aria-hidden="true"
-            />
+    <section className="on-sky relative isolate flex min-h-[40rem] items-center justify-center overflow-hidden bg-navy px-5 py-24 text-center text-white md:min-h-[54rem]">
+      <Image
+        src="/images/ceu-crepusculo.jpg"
+        alt=""
+        fill
+        sizes="100vw"
+        className="-z-20 object-cover"
+      />
+      <div className="absolute inset-0 -z-10 bg-navy/30" aria-hidden="true" />
 
-            <h2 className="relative font-display text-2xl font-semibold tracking-tight text-white sm:text-3xl">
-              Pronto para preencher seu DS-160?
+      <div className="janela-moldura w-full max-w-[23rem] md:max-w-[33rem]">
+        <div className="janela">
+          <Image
+            src="/images/ceu-azul.jpg"
+            alt=""
+            fill
+            sizes="(min-width: 768px) 528px, 368px"
+            className="-z-20 object-cover object-[35%_50%]"
+          />
+          <div className="absolute inset-0 -z-10 bg-navy/60" aria-hidden="true" />
+          <div className="flex h-full flex-col items-center justify-center px-7">
+            <h2 className="text-balance text-4xl font-medium leading-[1.04] tracking-[-0.04em] md:text-6xl">
+              Comece pelo formulário
             </h2>
-            <p className="relative mx-auto mt-5 max-w-md text-[15px] leading-relaxed text-white/70">
-              Envie suas informações e deixe o preenchimento com quem já
-              trabalha com processos de visto americano.
+            <p className="mt-5 max-w-[19rem] text-lg leading-snug text-white/90">
+              Mande uma mensagem e receba o questionário em português.
             </p>
-            <p className="relative mt-6 font-display text-3xl font-semibold text-white">
-              {siteConfig.price}{" "}
-              <span className="text-[14px] font-normal text-white/60">
-                por formulário
-              </span>
-            </p>
-            <div className="relative mt-8 flex justify-center">
-              <WhatsAppLink
-                location="final_cta"
-                messageKey="default"
-                variant="inverse"
-              >
-                Quero preencher meu DS-160
-              </WhatsAppLink>
-            </div>
+            <WhatsAppLink
+              location="final_cta"
+              variant="inverse"
+              ctaName="Quero preencher meu DS-160"
+              className="mt-8 !px-6"
+            >
+              Chamar no WhatsApp
+            </WhatsAppLink>
           </div>
-        </Reveal>
+        </div>
       </div>
     </section>
   );

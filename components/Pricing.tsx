@@ -1,76 +1,106 @@
 "use client";
 
+import { Check, Minus } from "lucide-react";
 import { siteConfig } from "@/config/site";
 import { WhatsAppLink } from "./WhatsAppButton";
-import Reveal from "./Reveal";
 import SectionViewTracker from "./SectionViewTracker";
 import { analytics } from "@/lib/analytics";
 
+const onView = () => analytics.viewPricing();
+
+const included = [
+  "Preenchimento do DS-160 em inglês",
+  "Questionário e atendimento em português",
+  "Orientação enquanto você reúne as informações",
+  "Conferência das respostas",
+  "Sua revisão antes da finalização",
+  "Entrega da confirmação do formulário",
+];
+
+const notIncluded = [
+  "Taxa consular do visto",
+  "Agendamento da entrevista",
+  "Preparação para a entrevista",
+];
+
 export default function Pricing() {
   return (
-    <section id="preco" className="py-20 md:py-28">
-      <div className="mx-auto max-w-6xl px-5 md:px-8">
-        <SectionViewTracker onView={() => analytics.viewPricing()} />
+    <section id="preco" className="px-5 py-24 md:px-8 md:py-40">
+      <SectionViewTracker onView={onView} />
 
-        <Reveal>
-          <div className="relative overflow-hidden rounded-3xl border border-border bg-surface px-6 py-14 shadow-[0_24px_60px_-24px_rgba(14,31,60,0.22)] md:px-16 md:py-16">
-            <span
-              className="absolute inset-x-0 top-0 h-1.5 bg-gradient-to-r from-navy via-blue to-red"
-              aria-hidden="true"
-            />
+      <div className="grid gap-16 lg:grid-cols-[1.35fr_1fr] lg:gap-8">
+        <div>
+          <h2 className="text-xl font-medium text-navy md:text-2xl">
+            Preenchimento do DS-160
+          </h2>
+          <p className="mt-5 whitespace-nowrap text-[clamp(3.9rem,11.2vw,11rem)] font-medium leading-[0.92] tracking-[-0.06em] text-navy">
+            {siteConfig.price.replace(",00", "")}
+          </p>
+          <p className="mt-6 text-lg text-muted">
+            Por formulário, em pagamento único.
+          </p>
+          <WhatsAppLink
+            location="pricing"
+            messageKey="pricing"
+            className="mt-9 w-full sm:w-auto"
+          >
+            Quero preencher meu DS-160
+          </WhatsAppLink>
+          <p className="mt-9 max-w-[30rem] text-base leading-relaxed text-muted">
+            Vai viajar em família? Cada pessoa precisa do próprio DS-160,
+            inclusive crianças.{" "}
+            <WhatsAppLink
+              location="family"
+              messageKey="family"
+              variant="ghost"
+              ctaName="Consultar condições para família"
+            >
+              Consulte as condições para família
+            </WhatsAppLink>
+          </p>
+        </div>
 
-            <div className="mx-auto max-w-xl text-center">
-              <h2 className="font-display text-2xl font-semibold tracking-tight text-navy sm:text-3xl">
-                Só precisa do DS-160?
-              </h2>
-              <p className="mt-4 text-[14.5px] leading-relaxed text-ink/70">
-                Se você já decidiu solicitar seu visto e precisa apenas de
-                ajuda com o formulário:
-              </p>
+        <div id="incluso" className="lg:pt-2">
+          <h3 className="text-xl font-medium text-navy md:text-2xl">
+            Está incluso
+          </h3>
+          <ul className="mt-5">
+            {included.map((item) => (
+              <li
+                key={item}
+                className="flex items-start gap-4 border-t border-border py-3.5 text-lg leading-snug"
+              >
+                <Check
+                  size={20}
+                  strokeWidth={2}
+                  className="mt-0.5 shrink-0 text-blue"
+                  aria-hidden="true"
+                />
+                {item}
+              </li>
+            ))}
+          </ul>
 
-              <p className="mt-6 font-display text-5xl font-semibold tracking-tight text-navy sm:text-6xl">
-                {siteConfig.price}
-              </p>
-              <p className="mt-3 text-[14px] text-muted">
-                Pagamento único por formulário.
-              </p>
-
-              <div className="mt-9 flex justify-center">
-                <WhatsAppLink
-                  location="pricing"
-                  messageKey="pricing"
-                  className="w-full sm:w-auto"
-                >
-                  Quero preencher meu DS-160
-                </WhatsAppLink>
-              </div>
-
-              <p className="mt-6 text-[12.5px] text-muted">
-                Não inclui assessoria completa, agendamento ou preparação
-                para entrevista.
-              </p>
-
-              <div className="mt-10 border-t border-border pt-8">
-                <p className="text-[14.5px] font-medium text-ink">
-                  Vai viajar em família?
-                </p>
-                <p className="mt-1.5 text-[13.5px] text-muted">
-                  Consulte condições especiais para o preenchimento de
-                  múltiplos formulários.
-                </p>
-                <div className="mt-4">
-                  <WhatsAppLink
-                    location="family"
-                    messageKey="family"
-                    variant="ghost"
-                  >
-                    Consultar condições para família
-                  </WhatsAppLink>
-                </div>
-              </div>
-            </div>
-          </div>
-        </Reveal>
+          <h3 className="mt-12 text-xl font-medium text-navy md:text-2xl">
+            Não está incluso
+          </h3>
+          <ul className="mt-5">
+            {notIncluded.map((item) => (
+              <li
+                key={item}
+                className="flex items-start gap-4 border-t border-border py-3.5 text-lg leading-snug text-muted"
+              >
+                <Minus
+                  size={20}
+                  strokeWidth={2}
+                  className="mt-0.5 shrink-0"
+                  aria-hidden="true"
+                />
+                {item}
+              </li>
+            ))}
+          </ul>
+        </div>
       </div>
     </section>
   );
