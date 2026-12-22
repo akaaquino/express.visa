@@ -30,7 +30,7 @@ export default function CookieBanner() {
   return (
     <section
       aria-label="Aviso de cookies"
-      className="fixed inset-x-0 bottom-0 z-[70] flex items-center gap-4 bg-ink py-3 pl-5 pr-3 text-bg sm:left-auto sm:right-[var(--margem)] sm:bottom-[var(--margem)] lg:right-[12.5vw] sm:rounded-full sm:py-2 sm:pl-6 sm:pr-2"
+      className="fixed inset-x-0 bottom-0 z-[70] flex items-center gap-4 bg-ink py-3 outline-1 outline-white/20 pl-5 pr-3 text-bg sm:left-auto sm:right-[var(--margem)] sm:bottom-[var(--margem)] lg:max-xl:bottom-32 xl:right-[12.5vw] sm:rounded-full sm:py-2 sm:pl-6 sm:pr-2"
       style={{ paddingBottom: "max(0.5rem, env(safe-area-inset-bottom))" }}
     >
       <p className="flex-1 text-sm leading-snug">

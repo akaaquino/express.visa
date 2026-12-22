@@ -33,9 +33,9 @@ footer, metadados, schema.org, páginas legais) lê daqui. O logo usado
 - **Cores:** papel aquecido `#f7f6f3`, cinza `#eae9e4`, tinta `#17181b` e o
   marinho da marca `#0e1f3c` só em botões e logo.
 - **Tipografia:** Inter Tight variável, 44 KB, em `app/fonts`.
-- **Movimento:** CSS guiado pela rolagem (`animation-timeline`). Sem
-  suporte no navegador, ou com movimento reduzido, tudo aparece parado e
-  no lugar.
+- **Movimento:** CSS guiado pela rolagem (`animation-timeline`). Com
+  "reduzir movimento" ligado no sistema, só esmaecimentos. Sem suporte no
+  navegador, tudo aparece parado e no lugar.
 - **Logos:** `public/logo.svg` (azul) e `public/logo-branca.svg` (branca).
 
 ### Fotografias

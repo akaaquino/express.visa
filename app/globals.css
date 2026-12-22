@@ -272,7 +272,9 @@ summary:focus-visible {
   .abertura {
     --t: 10.6vw;
     --topo: 7rem;
-    --recuo: 12vw;
+    /* 3.08 = largura de "A gente p" em unidades do título: a borda da
+       janela corta sempre o mesmo ponto, em qualquer tela. */
+    --recuo: calc(48vw - var(--margem) - var(--t) * 3.08);
     --respiro: 0px;
     --j: 7rem var(--margem) 0 48vw;
   }
@@ -289,7 +291,7 @@ summary:focus-visible {
     height: clamp(38rem, 100svh, 78rem);
     --t: min(7.55vw, 14svh);
     --topo: clamp(6.2rem, 14.5svh, 11rem);
-    --recuo: 29.6vw;
+    --recuo: calc(55.5vw - var(--margem) - var(--t) * 3.08);
     --j: 5.6rem 15.5vw 2.6rem 55.5vw;
   }
   .abertura-palco {
@@ -504,7 +506,7 @@ summary:focus-visible {
   color: #fff;
 }
 
-/* ---- Movimento guiado pela rolagem ------------------------------------------
+/* ---- Movimento guiado pela rolagem (com movimento reduzido, ver o fim) ------
    Só CSS. Onde não há suporte, tudo já nasce visível e no lugar. */
 @media (prefers-reduced-motion: no-preference) {
   @supports (animation-timeline: view()) {
@@ -623,11 +625,66 @@ summary:focus-visible {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
   *,
   *::before,
   *::after {
-    animation: none !important;
-    transition-duration: 0.001ms !important;
-    scroll-behavior: auto !important;
+    transition-property: opacity, color, background-color, visibility !important;
+  }
+
+  .abertura-janela {
+    animation: aparece 1.2s ease-out backwards;
+  }
+
+  .abertura-foto img {
+    animation: none;
+  }
+
+  @supports (animation-timeline: view()) {
+    .sobe,
+    .final-texto {
+      animation: aparece linear both;
+      animation-timeline: view();
+      animation-range: entry 10% entry 100%;
+    }
+
+    .campo {
+      display: grid;
+      view-timeline: --campo;
+    }
+
+    .campo > span {
+      grid-area: 1 / 1;
+      animation: aparece linear both;
+      animation-timeline: --campo;
+      animation-range: cover 44% cover 50%;
+    }
+
+    .campo > [lang="en"] {
+      animation-direction: reverse;
+      animation-range: cover 38% cover 44%;
+    }
+  }
+}
+
+@keyframes aparece {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Navegador sem animação por rolagem: os dois idiomas, lado a lado. */
+@supports not (animation-timeline: view()) {
+  .campo {
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: 0.5em;
+    height: auto;
   }
 }
