@@ -26,33 +26,50 @@ footer, metadados, schema.org, páginas legais) lê daqui. O logo usado
 é `public/logo.svg` (o SVG oficial da VISTOGO, com o wordmark e o
 ícone globo/avião em navy).
 
-## Identidade visual
+## Direção de arte
 
-A forma que se repete é a **janela de avião** (`.janela` em
-`app/globals.css`): preço na abertura, retrato e chamada final. Fonte
-única, Instrument Sans (`app/fonts`). Cores nos tokens de `globals.css`.
+- **Ideia:** a janela de avião. O texto atravessa a janela e muda de cor
+  dentro dela (duas camadas idênticas, a de cima recortada com `clip-path`).
+- **Cores:** papel aquecido `#f7f6f3`, cinza `#eae9e4`, tinta `#17181b` e o
+  marinho da marca `#0e1f3c` só em botões e logo.
+- **Tipografia:** Inter Tight variável, 44 KB, em `app/fonts`.
+- **Movimento:** CSS guiado pela rolagem (`animation-timeline`). Sem
+  suporte no navegador, ou com movimento reduzido, tudo aparece parado e
+  no lugar.
+- **Logos:** `public/logo.svg` (azul) e `public/logo-branca.svg` (branca).
 
-- `public/logo.svg` (azul) e `public/logo-branca.svg` (branca), vetores
-- `app/icon.svg`, `favicon.ico` e `apple-icon.png`: ícone do globo
-- `public/images/ceu-*.jpg`: imagens feitas para o site, sem licença de
-  terceiros
-- `app/opengraph-image.jpg`: imagem de compartilhamento
+### Fotografias
+
+De `images.unsplash.com`, sob a licença do Unsplash (uso comercial livre).
+Identificadores, para localizar a origem:
+
+| Arquivo | Foto |
+|---|---|
+| `manhattan.jpg` | photo-1564249621695-200510ea676f |
+| `saguao.jpg` | photo-1646947053493-9fdf3e9df08c |
+| `asa.jpg` | photo-1788180602206-89669d62f335 |
+| `golden-gate.jpg` | photo-1565385205944-ec393e6dc267 |
+| `avenida.jpg` | photo-1512868567929-384904a22a9a |
+| `monument-valley.jpg` | photo-1734375119887-460f4b97dfaa |
+| `big-sur.jpg` | photo-1503276119451-51ac0fdc4668 |
+| `estrada.jpg` | photo-1670844763152-81c99a307cf4 |
+
+`anna-clara.png` é foto própria.
 
 ## Estrutura da página
 
 ```
-Header            — transparente sobre o céu, branco ao rolar
-Hero              — título, preço na janela, botão e a marca em destaque
-Problem           — por que contratar só o preenchimento
-HowItWorks        — 5 passos, com quem faz cada um
-Pricing           — preço, o que está e o que não está incluso
-FullService       — assessoria completa (secundário)
-Trust             — Anna Clara
-Testimonials      — só aparece quando houver depoimentos reais
+Header        — transparente no topo, some ao descer, volta ao subir
+Hero          — título atravessando a janela, preço e botões
+Problem       — campos reais do DS-160 que viram português ao rolar
+HowItWorks    — cinco etapas; a janela troca de foto e número
+Pricing       — preço, o que inclui e o que não inclui
+FullService   — assessoria completa
+Trust         — Anna Clara Crispim Caldas
+Testimonials  — só aparece quando houver depoimentos reais
 FAQ
-FinalCTA
-Footer            — avisos: empresa privada, sem garantia de visto
-WhatsAppFixedBar  — barra fixa no celular, depois da abertura
+FinalCTA      — a janela se abre até ocupar a tela
+Footer
 ```
 
 `Destinations`, `Audience`, `ValueProof` e `HeroVisual` continuam no
@@ -121,5 +138,5 @@ git push
 - Google Ads: criar a conversão "clique no WhatsApp" e cadastrar o ID e o
   rótulo na Vercel. Verificar antes a política de documentos
   governamentais do Google.
-- Instagram da marca em `siteConfig.instagramUrl` (vazio = link oculto).
+- Instagram da marca em `siteConfig.instagramUrl` (vazio = usa o da Anna Clara).
 - Depoimentos reais em `testimonials`.

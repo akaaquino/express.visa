@@ -13,7 +13,7 @@ export default function TermosPage() {
     <>
       <Header />
       <main className="mx-auto max-w-3xl px-5 pb-20 pt-32 md:px-8 md:pb-28 md:pt-40">
-        <h1 className="text-4xl font-medium tracking-tight text-navy md:text-5xl">
+        <h1 className="t-grande">
           Termos de Uso
         </h1>
         <p className="mt-3 text-sm text-muted">
@@ -22,7 +22,7 @@ export default function TermosPage() {
 
         <div className="mt-10 space-y-9 text-base leading-relaxed text-ink/85">
           <section>
-            <h2 className="text-xl font-medium text-navy">
+            <h2 className="text-xl font-medium">
               1. Sobre o serviço
             </h2>
             <p className="mt-3">
@@ -35,7 +35,7 @@ export default function TermosPage() {
           </section>
 
           <section>
-            <h2 className="text-xl font-medium text-navy">
+            <h2 className="text-xl font-medium">
               2. Responsabilidade sobre as informações
             </h2>
             <p className="mt-3">
@@ -48,7 +48,7 @@ export default function TermosPage() {
           </section>
 
           <section>
-            <h2 className="text-xl font-medium text-navy">
+            <h2 className="text-xl font-medium">
               3. Nenhuma garantia de aprovação
             </h2>
             <p className="mt-3">
@@ -61,7 +61,7 @@ export default function TermosPage() {
           </section>
 
           <section>
-            <h2 className="text-xl font-medium text-navy">
+            <h2 className="text-xl font-medium">
               4. Escopo do serviço
             </h2>
             <p className="mt-3">
@@ -74,7 +74,7 @@ export default function TermosPage() {
           </section>
 
           <section>
-            <h2 className="text-xl font-medium text-navy">
+            <h2 className="text-xl font-medium">
               5. Pagamento
             </h2>
             <p className="mt-3">
@@ -88,7 +88,7 @@ export default function TermosPage() {
           </section>
 
           <section>
-            <h2 className="text-xl font-medium text-navy">
+            <h2 className="text-xl font-medium">
               6. Contato
             </h2>
             <p className="mt-3">

@@ -3,34 +3,32 @@ import { trustProfile } from "@/config/site";
 
 export default function Trust() {
   return (
-    <section id="quem-atende" className="px-5 py-24 md:px-8 md:py-40">
-      <div className="grid items-center gap-12 md:grid-cols-2 md:gap-8">
-        <div className="janela mx-auto w-full max-w-[19rem] md:max-w-[29rem]">
+    <section id="sobre" className="px-[var(--margem)] pb-24 pt-10 md:pb-[12vw] md:pt-[2vw]">
+      <h2 className="t-monumental text-[clamp(3.1rem,10.4vw,13.4rem)]">
+        <span className="sobe block">Anna Clara</span>{" "}
+        <span className="sobe block md:text-right">Crispim Caldas</span>
+      </h2>
+
+      <div className="mt-10 grid gap-10 md:-mt-[7vw] md:grid-cols-[50vw_1fr] md:gap-0">
+        <div className="janela deriva aspect-[4/5] w-[78vw] max-w-[36rem] md:w-[33vw]">
           <Image
             src={trustProfile.photo}
-            alt={`${trustProfile.name} em uma estação de metrô`}
+            alt={`${trustProfile.name}, sorrindo, em uma plataforma de metrô`}
             fill
-            sizes="(min-width: 768px) 464px, 304px"
-            className="object-cover object-[52%_50%]"
+            quality={88}
+            sizes="(min-width: 768px) 33vw, 78vw"
+            className="object-cover object-[50%_30%]"
           />
         </div>
 
-        <div className="max-w-[36rem]">
-          <h2 className="text-balance text-4xl font-medium leading-[1.05] tracking-[-0.035em] text-navy md:text-6xl">
-            Anna Clara está por trás do seu atendimento
-          </h2>
-          <p className="mt-8 text-lg leading-relaxed text-ink/85">
-            {trustProfile.bio}
-          </p>
-          <p className="mt-8 text-lg font-medium text-navy">
-            {trustProfile.name}
-          </p>
-          <p className="mt-1 text-base text-muted">{trustProfile.role}</p>
+        <div className="max-w-[34rem] self-end md:pt-[12vw]">
+          <p className="t-media text-balance">{trustProfile.role}.</p>
+          <p className="t-corpo mt-7 text-muted">{trustProfile.bio}</p>
           <a
             href={trustProfile.instagramUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="mt-5 inline-block font-medium text-navy underline decoration-navy/35 decoration-1 underline-offset-[6px] hover:decoration-navy"
+            className="elo mt-7 inline-block"
           >
             {trustProfile.instagramHandle} no Instagram
           </a>

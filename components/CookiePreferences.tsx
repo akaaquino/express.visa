@@ -2,12 +2,12 @@
 
 import { reopenConsent } from "@/lib/consent";
 
-export default function CookiePreferences() {
+export default function CookiePreferences({ className = "" }: { className?: string }) {
   return (
     <button
       type="button"
       onClick={reopenConsent}
-      className="cursor-pointer self-start text-left md:self-baseline hover:underline"
+      className={`cursor-pointer text-left ${className}`}
     >
       Preferências de cookies
     </button>

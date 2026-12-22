@@ -49,7 +49,7 @@ export default function ExitIntent() {
 
   return (
     <div
-      className="fixed inset-0 z-[80] flex items-center justify-center bg-navy/50 p-4"
+      className="fixed inset-0 z-[80] flex items-center justify-center bg-ink/60 p-4"
       role="dialog"
       aria-modal="true"
       aria-labelledby="exit-title"
@@ -57,20 +57,20 @@ export default function ExitIntent() {
         if (event.target === event.currentTarget) setShow(false);
       }}
     >
-      <div className="relative w-full max-w-md rounded-[2rem] bg-white p-9">
+      <div className="relative w-full max-w-md bg-bg p-9">
         <button
           type="button"
           autoFocus
           onClick={() => setShow(false)}
           aria-label="Fechar"
-          className="absolute right-5 top-5 flex h-10 w-10 cursor-pointer items-center justify-center rounded-full bg-fog text-navy transition-colors hover:bg-border"
+          className="absolute right-5 top-5 flex h-10 w-10 cursor-pointer items-center justify-center rounded-full text-ink transition-colors hover:bg-fog"
         >
           <X size={18} aria-hidden="true" />
         </button>
 
         <p
           id="exit-title"
-          className="pr-12 text-3xl font-medium leading-tight tracking-[-0.03em] text-navy"
+          className="pr-12 t-media"
         >
           Ficou alguma dúvida?
         </p>

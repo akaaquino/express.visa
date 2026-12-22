@@ -1,29 +1,43 @@
-import Image from "next/image";
+// Campos reais do DS-160. Ao passar pelo meio da tela, cada um troca de
+// idioma: é o serviço da VISTOGO, mostrado em vez de explicado.
+const campos = [
+  ["Full Name in Native Alphabet", "Nome completo no seu idioma"],
+  ["Purpose of Trip to the U.S.", "Motivo da viagem aos EUA"],
+  ["Intended Date of Arrival", "Data prevista de chegada"],
+  ["Persons Traveling with You", "Quem viaja com você"],
+  ["Previous U.S. Travel", "Viagens anteriores aos EUA"],
+  ["Father's Surnames", "Sobrenomes do pai"],
+  ["Primary Occupation", "Ocupação principal"],
+  ["Monthly Income", "Renda mensal"],
+];
 
 export default function Problem() {
   return (
-    <section className="px-5 py-24 md:px-8 md:py-40">
-      <div className="grid gap-12 lg:grid-cols-[1fr_2fr] lg:gap-8">
-        <div className="janela w-36 md:w-52">
-          <Image
-            src="/images/ceu-dia.jpg"
-            alt=""
-            fill
-            sizes="208px"
-            className="object-cover"
-          />
-        </div>
-        <div className="max-w-[56rem]">
-          <h2 className="text-balance text-3xl font-medium leading-[1.12] tracking-[-0.03em] text-navy md:text-5xl md:leading-[1.08]">
-            O DS-160 é longo, está em inglês e pergunta sobre trabalho,
-            família e viagens.
-          </h2>
-          <p className="mt-8 max-w-[36rem] text-lg leading-relaxed text-muted md:ml-auto md:mt-14">
-            Dá para preencher por conta própria. Se você prefere não passar
-            horas nisso nem ficar em dúvida a cada campo, a VISTOGO faz só essa
-            parte, sem que você precise contratar uma assessoria completa.
-          </p>
-        </div>
+    <section className="escuro bg-ink px-[var(--margem)] py-24 text-bg md:py-[13vw]">
+      <h2 className="t-grande sobe max-w-[13em]">
+        O DS-160 é longo, está em inglês e faz muitas perguntas.
+      </h2>
+
+      <div className="mt-20 md:ml-[33vw] md:mt-[11vw]">
+        <ul className="campos">
+          {campos.map(([en, pt]) => (
+            <li key={en} className="campo">
+              <span lang="en">{en}</span>
+              <span>{pt}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <div className="t-corpo sobe mt-20 grid gap-6 md:mt-[9vw] md:grid-cols-[1fr_1fr] md:gap-[var(--margem)] md:pl-[33vw]">
+        <p>
+          São dados pessoais, profissionais, familiares e da viagem. Dá para
+          preencher por conta própria.
+        </p>
+        <p className="text-bg/70">
+          Se você prefere não ficar em dúvida a cada campo, nós fazemos essa
+          parte com você, em português.
+        </p>
       </div>
     </section>
   );

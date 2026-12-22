@@ -35,18 +35,14 @@ export function WhatsAppLink({
 }) {
   const originLabel = useOriginLabel();
 
-  const button =
-    "inline-flex items-center justify-center rounded-full px-7 py-4 text-base font-medium transition-colors";
-  const text =
-    "inline-block font-medium underline decoration-1 underline-offset-[6px] transition-colors";
-
   const styles: Record<Variant, string> = {
-    primary: `${button} bg-navy text-white hover:bg-blue`,
-    secondary: `${button} bg-fog text-navy hover:bg-border`,
-    inverse: `${button} bg-white text-navy hover:bg-fog`,
-    ghost: `${text} text-navy decoration-navy/35 hover:decoration-navy`,
+    primary: "botao",
+    secondary: "botao botao-claro",
+    inverse: "botao botao-branco",
+    ghost: "elo",
     plain: "",
   };
+  const isButton = styles[variant].startsWith("botao");
 
   return (
     <a
@@ -62,22 +58,30 @@ export function WhatsAppLink({
       }}
       className={`${styles[variant]} ${className}`}
     >
-      {children}
+      {isButton ? <span data-texto={children}>{children}</span> : children}
     </a>
   );
 }
 
-/** Barra fixa do celular. Aparece depois que o botão da abertura sai da tela. */
+/** Barra fixa do celular. Aparece quando nenhum botão grande está na tela. */
 export default function WhatsAppFixedBar() {
   const [visible, setVisible] = useState(false);
 
   useEffect(() => {
     const hero = document.getElementById("top");
     if (!hero) return;
-    const observer = new IntersectionObserver(([entry]) =>
-      setVisible(!entry.isIntersecting)
-    );
+    const final = document.querySelector(".final");
+    // Some também na chamada final, que já tem o próprio botão.
+    const inView = new Set<Element>();
+    const observer = new IntersectionObserver((entries) => {
+      for (const { target, isIntersecting } of entries) {
+        if (isIntersecting) inView.add(target);
+        else inView.delete(target);
+      }
+      setVisible(inView.size === 0);
+    });
     observer.observe(hero);
+    if (final) observer.observe(final);
     return () => observer.disconnect();
   }, []);
 
@@ -85,7 +89,7 @@ export default function WhatsAppFixedBar() {
 
   return (
     <div
-      className="barra-fixa fixed inset-x-0 bottom-0 z-40 bg-white/90 px-4 pt-3 shadow-[0_-1px_0_var(--color-border)] backdrop-blur md:hidden"
+      className="barra-fixa fixed inset-x-0 bottom-0 z-40 bg-bg px-5 pt-3 md:hidden"
       style={{ paddingBottom: "calc(0.75rem + env(safe-area-inset-bottom))" }}
     >
       <WhatsAppLink location="sticky_mobile" className="w-full">
