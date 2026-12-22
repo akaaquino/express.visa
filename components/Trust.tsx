@@ -1,47 +1,40 @@
+import Image from "next/image";
 import { trustProfile } from "@/config/site";
-import Reveal from "./Reveal";
 
 export default function Trust() {
   return (
-    <section className="py-20 md:py-28">
-      <div className="mx-auto max-w-6xl px-5 md:px-8">
-        <Reveal>
-          <h2 className="max-w-2xl font-display text-2xl font-semibold tracking-tight text-navy sm:text-3xl">
-            Quem está por trás do seu atendimento?
+    <section id="quem-atende" className="px-5 py-24 md:px-8 md:py-40">
+      <div className="grid items-center gap-12 md:grid-cols-2 md:gap-8">
+        <div className="janela mx-auto w-full max-w-[19rem] md:max-w-[29rem]">
+          <Image
+            src={trustProfile.photo}
+            alt={`${trustProfile.name} em uma estação de metrô`}
+            fill
+            sizes="(min-width: 768px) 464px, 304px"
+            className="object-cover object-[52%_50%]"
+          />
+        </div>
+
+        <div className="max-w-[36rem]">
+          <h2 className="text-balance text-4xl font-medium leading-[1.05] tracking-[-0.035em] text-navy md:text-6xl">
+            Anna Clara está por trás do seu atendimento
           </h2>
-        </Reveal>
-
-        <Reveal className="mt-12">
-          <div className="flex flex-col items-start gap-8 rounded-2xl border border-border bg-surface p-8 sm:flex-row sm:items-center">
-            <div className="h-28 w-28 shrink-0 overflow-hidden rounded-2xl border border-border bg-bg">
-              <img
-                src={trustProfile.photo}
-                alt={trustProfile.name}
-                className="h-full w-full object-cover object-center"
-              />
-            </div>
-
-            <div>
-              <p className="font-display text-lg font-semibold text-navy">
-                {trustProfile.name}
-              </p>
-              <p className="mt-0.5 text-[13.5px] text-blue">
-                {trustProfile.role}
-              </p>
-              <p className="mt-3 max-w-xl text-[14px] leading-relaxed text-ink/75">
-                {trustProfile.bio}
-              </p>
-              <a
-                href={trustProfile.instagramUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="mt-3 inline-block text-[13px] text-muted hover:text-navy"
-              >
-                Instagram: {trustProfile.instagramHandle}
-              </a>
-            </div>
-          </div>
-        </Reveal>
+          <p className="mt-8 text-lg leading-relaxed text-ink/85">
+            {trustProfile.bio}
+          </p>
+          <p className="mt-8 text-lg font-medium text-navy">
+            {trustProfile.name}
+          </p>
+          <p className="mt-1 text-base text-muted">{trustProfile.role}</p>
+          <a
+            href={trustProfile.instagramUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mt-5 inline-block font-medium text-navy underline decoration-navy/35 decoration-1 underline-offset-[6px] hover:decoration-navy"
+          >
+            {trustProfile.instagramHandle} no Instagram
+          </a>
+        </div>
       </div>
     </section>
   );

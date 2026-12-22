@@ -1,31 +1,26 @@
 import { WhatsAppLink } from "./WhatsAppButton";
-import Reveal from "./Reveal";
 
 export default function FullService() {
   return (
-    <section className="py-4 md:py-6">
-      <div className="mx-auto max-w-6xl px-5 md:px-8">
-        <Reveal>
-          <div className="flex flex-col items-start gap-4 rounded-2xl border border-border bg-surface/60 px-6 py-6 sm:flex-row sm:items-center sm:justify-between">
-            <div>
-              <h2 className="text-[15px] font-medium text-ink">
-                Precisa de mais do que o preenchimento?
-              </h2>
-              <p className="mt-1.5 max-w-xl text-[13px] leading-relaxed text-muted">
-                Também oferecemos assessoria completa para quem precisa de
-                acompanhamento durante o processo de solicitação do visto.
-              </p>
-            </div>
-            <WhatsAppLink
-              location="assessoria"
-              messageKey="advisory"
-              variant="ghost"
-              className="shrink-0"
-            >
-              Conhecer a assessoria completa
-            </WhatsAppLink>
-          </div>
-        </Reveal>
+    <section className="px-5 md:px-8">
+      <div className="flex flex-col gap-6 rounded-[2rem] bg-fog p-7 md:flex-row md:items-center md:justify-between md:p-10">
+        <div>
+          <h2 className="text-2xl font-medium tracking-[-0.025em] text-navy">
+            Quer ajuda no processo inteiro?
+          </h2>
+          <p className="mt-2 max-w-[38rem] text-base leading-relaxed text-muted">
+            A assessoria completa acompanha você em todas as etapas do pedido
+            de visto, além do formulário.
+          </p>
+        </div>
+        <WhatsAppLink
+          location="assessoria"
+          messageKey="advisory"
+          variant="ghost"
+          className="shrink-0 self-start md:self-center"
+        >
+          Conhecer a assessoria completa
+        </WhatsAppLink>
       </div>
     </section>
   );

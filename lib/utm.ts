@@ -29,6 +29,16 @@ const UTM_KEYS: Array<[keyof UtmParams, string]> = [
   ["term", "utm_term"],
 ];
 
+const GOOGLE_CLICK_IDS = ["gclid", "gbraid", "wbraid"];
+
+const CHANGE_EVENT = "evs-utm-changed";
+
+/** Avisa quando a origem da visita é capturada. Retorna a limpeza. */
+export function onUtmChange(callback: () => void): () => void {
+  window.addEventListener(CHANGE_EVENT, callback);
+  return () => window.removeEventListener(CHANGE_EVENT, callback);
+}
+
 function isBrowser() {
   return typeof window !== "undefined";
 }
@@ -52,12 +62,22 @@ export function captureUtmFromUrl(): void {
     }
   }
 
+  // O Google Ads marca o clique com gclid/gbraid/wbraid (marcação
+  // automática) e nem sempre envia utm_*. Sem isto, esses leads chegariam
+  // sem origem.
+  if (!hasAny && GOOGLE_CLICK_IDS.some((id) => params.get(id))) {
+    found.source = "google";
+    found.medium = "cpc";
+    hasAny = true;
+  }
+
   if (hasAny) {
     try {
       window.sessionStorage.setItem(STORAGE_KEY, JSON.stringify(found));
     } catch {
       // sessionStorage indisponível (modo privado, etc.) — segue sem UTM.
     }
+    window.dispatchEvent(new Event(CHANGE_EVENT));
   }
 }
 
@@ -86,7 +106,7 @@ export function getWhatsappOriginLabel(): string | null {
   const source = utm.source.toLowerCase();
   const medium = (utm.medium || "").toLowerCase();
 
-  if (source.includes("google") && (medium.includes("cpc") || medium.includes("ads"))) {
+  if (source.includes("google") && /cpc|ppc|ads|paid/.test(medium)) {
     return "Google Ads";
   }
   if (source.includes("facebook") || source.includes("instagram") || source.includes("meta")) {

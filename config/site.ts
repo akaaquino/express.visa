@@ -16,11 +16,21 @@ export const siteConfig = {
   // Apenas dígitos, com código do país. Ex: 5511999999999
   whatsappNumber: "5562991414099",
 
+  // Preço em número, usado nos dados estruturados (schema.org). Mantenha
+  // igual ao `price` abaixo; todos os outros textos leem `price`.
+  priceValue: "350.00",
+
   // Preço do produto de entrada (preenchimento do DS-160). Fixo — não é
   // "a partir de": esse é o valor cobrado pelo formulário.
   price: "R$ 350,00",
 
-  instagramUrl: "https://instagram.com/[INSTAGRAM]",
+  // Instagram da marca. Enquanto estiver vazio, o link não aparece no
+  // rodapé (antes apontava para um endereço inexistente).
+  instagramUrl: "",
+
+  // Página oficial do DS-160, do governo dos EUA. Exibida no rodapé e no
+  // FAQ para deixar claro que a VISTOGO é um serviço privado.
+  officialFormUrl: "https://ceac.state.gov/genniv/",
 
   // Páginas legais (conteúdo real, com placeholders onde faltam dados
   // jurídicos da empresa — ver app/privacidade e app/termos).
@@ -29,7 +39,7 @@ export const siteConfig = {
 
   // URL de produção atual na Vercel. Atualize quando o domínio próprio
   // estiver configurado.
-  siteUrl: "https://express-visa-rust.vercel.app",
+  siteUrl: "https://vistogo.vercel.app",
 } as const;
 
 // ---------------------------------------------------------------------------
@@ -41,25 +51,28 @@ export const siteConfig = {
 // Configure em: Vercel → Project Settings → Environment Variables
 //   NEXT_PUBLIC_GA_ID              → Google Analytics 4 (ex: G-XXXXXXX)
 //   NEXT_PUBLIC_GOOGLE_ADS_ID      → Google Ads (ex: AW-XXXXXXXXX)
+//   NEXT_PUBLIC_GOOGLE_ADS_CONVERSION_LABEL → rótulo da conversão de
+//                                    clique no WhatsApp (ex: AbC-D_efG)
 //   NEXT_PUBLIC_META_PIXEL_ID      → Meta Pixel (ex: 000000000000000)
 // ---------------------------------------------------------------------------
 export const trackingConfig = {
   gaId: process.env.NEXT_PUBLIC_GA_ID || undefined,
   googleAdsId: process.env.NEXT_PUBLIC_GOOGLE_ADS_ID || undefined,
+  googleAdsConversionLabel:
+    process.env.NEXT_PUBLIC_GOOGLE_ADS_CONVERSION_LABEL || undefined,
   metaPixelId: process.env.NEXT_PUBLIC_META_PIXEL_ID || undefined,
 } as const;
 
 // ---------------------------------------------------------------------------
 // A pessoa por trás do atendimento (ver components/Trust.tsx).
-// Preencha com dados reais quando disponíveis — nada aqui é inventado.
-// O Instagram já foi confirmado; nome, cargo, bio e foto seguem como
-// placeholder até serem confirmados.
+// Só dados reais. Evite citar taxa de aprovação: o próprio site afirma que
+// ninguém pode garantir o visto.
 // ---------------------------------------------------------------------------
 export const trustProfile = {
   photo: "/images/anna-clara.png",
   name: "Anna Clara Crispim Caldas",
-  role: "Especialista em Visto Americano • CEO Fundadora da VISTOGO",
-  bio: "Profissional com mais de 10 anos de experiência em assessoria de vistos para os Estados Unidos, com atuação voltada à análise documental, orientação de candidatos e preparação estratégica para processos consulares. Sua experiência internacional e conhecimento do processo norte-americano permitem um atendimento cuidadoso, claro e personalizado, com histórico de alta taxa de aprovação entre os clientes assessorados.",
+  role: "Especialista em visto americano e fundadora da VISTOGO",
+  bio: "Mais de 10 anos de experiência em assessoria de vistos para os Estados Unidos, com foco em análise documental, orientação de candidatos e preparação para o processo consular.",
   instagramHandle: "@annaclaracandrade",
   instagramUrl: "https://www.instagram.com/annaclaracandrade/",
 } as const;
@@ -107,14 +120,15 @@ export const destinations = [
 // ---------------------------------------------------------------------------
 export const heroVariants = {
   A: {
-    headline: "Seu visto americano começa aqui.",
+    headline: "Você responde em português. A gente preenche o DS-160.",
     subheadline:
-      "Você fornece as informações. Nós cuidamos do preenchimento do seu DS-160.",
+      "O formulário do visto americano, preenchido por quem conhece cada campo e conferido por você antes do envio.",
     cta: "Quero preencher meu DS-160",
   },
   B: {
-    headline: "Preencha seu DS-160 com mais tranquilidade.",
-    subheadline: "Você fornece as informações, nós cuidamos do formulário.",
+    headline: "Seu visto americano começa aqui.",
+    subheadline:
+      "Você fornece as informações. Nós cuidamos do preenchimento do seu DS-160.",
     cta: "Começar meu DS-160",
   },
 } as const;
@@ -123,8 +137,7 @@ export const activeHeroVariant: keyof typeof heroVariants = "A";
 
 export const whatsappMessages = {
   default: "Olá! Quero contratar o preenchimento do meu DS-160.",
-  pricing:
-    "Olá! Vi o serviço de preenchimento do DS-160 por R$ 350,00 e gostaria de contratar.",
+  pricing: `Olá! Vi o serviço de preenchimento do DS-160 por ${siteConfig.price} e gostaria de contratar.`,
   family:
     "Olá! Gostaria de saber como funciona o preenchimento de DS-160 para minha família.",
   advisory:

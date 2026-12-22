@@ -50,3 +50,15 @@ export function onConsentChange(
   window.addEventListener(EVENT_NAME, handler);
   return () => window.removeEventListener(EVENT_NAME, handler);
 }
+
+const REOPEN_EVENT = "evs-consent-reopen";
+
+/** Reabre o aviso de cookies (link "Preferências de cookies" no rodapé). */
+export function reopenConsent(): void {
+  window.dispatchEvent(new Event(REOPEN_EVENT));
+}
+
+export function onConsentReopen(callback: () => void): () => void {
+  window.addEventListener(REOPEN_EVENT, callback);
+  return () => window.removeEventListener(REOPEN_EVENT, callback);
+}

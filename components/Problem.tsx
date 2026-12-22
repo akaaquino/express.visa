@@ -1,59 +1,29 @@
-import { Languages, ListChecks, HelpCircle, ShieldAlert } from "lucide-react";
-import { WhatsAppLink } from "./WhatsAppButton";
-import Reveal from "./Reveal";
-
-const painPoints = [
-  { icon: Languages, label: "Formulário em inglês" },
-  { icon: ListChecks, label: "Muitas informações para reunir" },
-  { icon: HelpCircle, label: "Dúvidas durante o preenchimento" },
-  { icon: ShieldAlert, label: "Medo de preencher algo incorretamente" },
-];
+import Image from "next/image";
 
 export default function Problem() {
   return (
-    <section className="py-20 md:py-24">
-      <div className="mx-auto max-w-6xl px-5 md:px-8">
-        <Reveal>
-          <div className="max-w-2xl">
-            <h2 className="font-display text-2xl font-semibold tracking-tight text-navy sm:text-3xl">
-              Não quer passar horas preenchendo um formulário em inglês?
-            </h2>
-            <p className="mt-5 text-[15.5px] leading-relaxed text-ink/75">
-              O DS-160 reúne muitas informações pessoais, profissionais,
-              familiares e relacionadas a viagens. Para quem não está
-              acostumado com esse tipo de formulário, o preenchimento pode
-              ser cansativo e gerar dúvidas.
-            </p>
-          </div>
-        </Reveal>
-
-        <Reveal className="mt-12">
-          <ul className="grid grid-cols-2 gap-x-6 gap-y-8 sm:grid-cols-4">
-            {painPoints.map(({ icon: Icon, label }) => (
-              <li key={label} className="group flex flex-col items-start gap-3">
-                <span className="flex h-11 w-11 items-center justify-center rounded-full bg-surface border border-border text-navy transition-transform duration-200 group-hover:scale-105 group-hover:border-navy/30">
-                  <Icon size={19} strokeWidth={1.6} aria-hidden="true" />
-                </span>
-                <span className="text-[13.5px] leading-snug text-ink/75">
-                  {label}
-                </span>
-              </li>
-            ))}
-          </ul>
-        </Reveal>
-
-        <Reveal className="mt-10">
-          <p className="max-w-2xl text-[15px] leading-relaxed text-ink/80">
-            Por isso criamos um serviço específico para quem quer ajuda
-            com o preenchimento — sem precisar contratar uma assessoria
-            completa.
+    <section className="px-5 py-24 md:px-8 md:py-40">
+      <div className="grid gap-12 lg:grid-cols-[1fr_2fr] lg:gap-8">
+        <div className="janela w-36 md:w-52">
+          <Image
+            src="/images/ceu-dia.jpg"
+            alt=""
+            fill
+            sizes="208px"
+            className="object-cover"
+          />
+        </div>
+        <div className="max-w-[56rem]">
+          <h2 className="text-balance text-3xl font-medium leading-[1.12] tracking-[-0.03em] text-navy md:text-5xl md:leading-[1.08]">
+            O DS-160 é longo, está em inglês e pergunta sobre trabalho,
+            família e viagens.
+          </h2>
+          <p className="mt-8 max-w-[36rem] text-lg leading-relaxed text-muted md:ml-auto md:mt-14">
+            Dá para preencher por conta própria. Se você prefere não passar
+            horas nisso nem ficar em dúvida a cada campo, a VISTOGO faz só essa
+            parte, sem que você precise contratar uma assessoria completa.
           </p>
-          <div className="mt-6">
-            <WhatsAppLink location="problem" messageKey="default" variant="secondary">
-              Quero deixar o DS-160 com vocês
-            </WhatsAppLink>
-          </div>
-        </Reveal>
+        </div>
       </div>
     </section>
   );

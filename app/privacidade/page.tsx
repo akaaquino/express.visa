@@ -12,17 +12,17 @@ export default function PrivacidadePage() {
   return (
     <>
       <Header />
-      <main className="mx-auto max-w-3xl px-5 py-16 md:px-8 md:py-20">
-        <h1 className="font-display text-3xl font-semibold tracking-tight text-navy">
+      <main className="mx-auto max-w-3xl px-5 pb-20 pt-32 md:px-8 md:pb-28 md:pt-40">
+        <h1 className="text-4xl font-medium tracking-tight text-navy md:text-5xl">
           Política de Privacidade
         </h1>
-        <p className="mt-3 text-[13px] text-muted">
+        <p className="mt-3 text-sm text-muted">
           Última atualização: [DATA]
         </p>
 
-        <div className="mt-10 space-y-9 text-[14.5px] leading-relaxed text-ink/85">
+        <div className="mt-10 space-y-9 text-base leading-relaxed text-ink/85">
           <section>
-            <h2 className="font-display text-lg font-semibold text-navy">
+            <h2 className="text-xl font-medium text-navy">
               1. Quem somos
             </h2>
             <p className="mt-3">
@@ -36,14 +36,15 @@ export default function PrivacidadePage() {
           </section>
 
           <section>
-            <h2 className="font-display text-lg font-semibold text-navy">
+            <h2 className="text-xl font-medium text-navy">
               2. Quais dados coletamos
             </h2>
             <p className="mt-3">
               Ao navegar neste site, podemos coletar automaticamente dados
               de uso e navegação (como páginas visitadas, tempo de
               permanência, dispositivo e origem do acesso, incluindo
-              parâmetros de campanha como utm_source e utm_medium) através
+              parâmetros de campanha como utm_source, utm_medium e
+              identificadores de clique do Google) através
               de ferramentas de análise (Google Analytics) e de anúncios
               (Google Ads, Meta Ads), quando você consente com o uso de
               cookies de análise e marketing.
@@ -58,7 +59,7 @@ export default function PrivacidadePage() {
           </section>
 
           <section>
-            <h2 className="font-display text-lg font-semibold text-navy">
+            <h2 className="text-xl font-medium text-navy">
               3. Finalidade do tratamento
             </h2>
             <p className="mt-3">
@@ -72,7 +73,7 @@ export default function PrivacidadePage() {
           </section>
 
           <section>
-            <h2 className="font-display text-lg font-semibold text-navy">
+            <h2 className="text-xl font-medium text-navy">
               4. Armazenamento
             </h2>
             <p className="mt-3">
@@ -86,7 +87,7 @@ export default function PrivacidadePage() {
           </section>
 
           <section>
-            <h2 className="font-display text-lg font-semibold text-navy">
+            <h2 className="text-xl font-medium text-navy">
               5. Compartilhamento
             </h2>
             <p className="mt-3">
@@ -98,7 +99,7 @@ export default function PrivacidadePage() {
           </section>
 
           <section>
-            <h2 className="font-display text-lg font-semibold text-navy">
+            <h2 className="text-xl font-medium text-navy">
               6. Seus direitos
             </h2>
             <p className="mt-3">
@@ -113,13 +114,13 @@ export default function PrivacidadePage() {
           </section>
 
           <section>
-            <h2 className="font-display text-lg font-semibold text-navy">
+            <h2 className="text-xl font-medium text-navy">
               7. Cookies
             </h2>
             <p className="mt-3">
               Utilizamos um banner de consentimento para cookies de análise
-              e marketing. Você pode aceitar ou recusar esses cookies a
-              qualquer momento; recusar não impede o uso do site nem o
+              e marketing. Você pode mudar sua escolha a qualquer momento em
+              &ldquo;Preferências de cookies&rdquo;, no rodapé; recusar não impede o uso do site nem o
               contato pelo WhatsApp.
             </p>
           </section>

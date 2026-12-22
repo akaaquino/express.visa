@@ -36,41 +36,54 @@ export default function ExitIntent() {
     return () => document.removeEventListener("mouseleave", handleMouseLeave);
   }, []);
 
+  useEffect(() => {
+    if (!show) return;
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setShow(false);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [show]);
+
   if (!show) return null;
 
   return (
     <div
-      className="fixed inset-0 z-[80] flex items-center justify-center bg-ink/25 p-4 backdrop-blur-[2px]"
+      className="fixed inset-0 z-[80] flex items-center justify-center bg-navy/50 p-4"
       role="dialog"
       aria-modal="true"
-      aria-label="Antes de sair"
+      aria-labelledby="exit-title"
+      onClick={(event) => {
+        if (event.target === event.currentTarget) setShow(false);
+      }}
     >
-      <div className="relative w-full max-w-sm rounded-2xl border border-border bg-surface p-7 shadow-[0_24px_60px_-20px_rgba(14,31,60,0.35)]">
+      <div className="relative w-full max-w-md rounded-[2rem] bg-white p-9">
         <button
           type="button"
+          autoFocus
           onClick={() => setShow(false)}
           aria-label="Fechar"
-          className="absolute right-4 top-4 text-muted transition-colors hover:text-ink"
+          className="absolute right-5 top-5 flex h-10 w-10 cursor-pointer items-center justify-center rounded-full bg-fog text-navy transition-colors hover:bg-border"
         >
-          <X size={18} strokeWidth={1.8} aria-hidden="true" />
+          <X size={18} aria-hidden="true" />
         </button>
 
-        <p className="pr-6 font-display text-lg font-semibold text-navy">
-          Antes de sair...
+        <p
+          id="exit-title"
+          className="pr-12 text-3xl font-medium leading-tight tracking-[-0.03em] text-navy"
+        >
+          Ficou alguma dúvida?
         </p>
-        <p className="mt-2.5 text-[14px] leading-relaxed text-ink/75">
-          Ainda tem dúvidas sobre o preenchimento do seu DS-160? Fale com
-          a gente pelo WhatsApp.
+        <p className="mt-3 text-lg leading-snug text-muted">
+          Pergunte pelo WhatsApp antes de decidir.
         </p>
-        <div className="mt-6">
-          <WhatsAppLink
-            location="exit_intent"
-            messageKey="exitIntent"
-            className="w-full"
-          >
-            Quero preencher meu DS-160
-          </WhatsAppLink>
-        </div>
+        <WhatsAppLink
+          location="exit_intent"
+          messageKey="exitIntent"
+          className="mt-7 w-full"
+        >
+          Tirar minha dúvida
+        </WhatsAppLink>
       </div>
     </div>
   );
