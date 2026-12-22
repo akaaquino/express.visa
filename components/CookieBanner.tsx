@@ -30,7 +30,7 @@ export default function CookieBanner() {
   return (
     <section
       aria-label="Aviso de cookies"
-      className="vidro !fixed inset-x-3 bottom-3 z-[70] flex items-center gap-3 rounded-full py-2 pl-6 pr-2 text-ink [--opaco:0.78]! sm:left-auto sm:right-[var(--margem)] sm:bottom-[var(--margem)] lg:max-xl:bottom-32 xl:right-[12.5vw]"
+      className="vidro !fixed inset-x-3 bottom-3 z-[70] flex items-center gap-2 rounded-full py-2 pl-6 pr-2 text-ink [--opaco:0.78]! sm:left-auto sm:right-[var(--margem)] sm:bottom-[var(--margem)] lg:max-xl:bottom-3 lg:max-xl:right-3 xl:right-[12.5vw]"
       style={{ marginBottom: "env(safe-area-inset-bottom)" }}
     >
       <p className="flex-1 text-sm leading-snug">
@@ -40,14 +40,14 @@ export default function CookieBanner() {
         <button
           type="button"
           onClick={() => choose("rejected")}
-          className="min-h-11 cursor-pointer rounded-full px-3 text-sm font-medium text-ink underline decoration-ink/40 underline-offset-4 hover:decoration-ink"
+          className="vidro min-h-11 cursor-pointer rounded-full px-4 text-sm font-medium"
         >
           Recusar
         </button>
         <button
           type="button"
           onClick={() => choose("accepted")}
-          className="min-h-11 cursor-pointer rounded-full bg-navy px-5 text-sm font-medium text-white transition-colors hover:bg-ink"
+          className="vidro vidro-marinho min-h-11 cursor-pointer rounded-full px-5 text-sm font-medium"
         >
           Aceitar
         </button>

@@ -31,8 +31,8 @@ export default function FullService() {
           <WhatsAppLink
             location="assessoria"
             messageKey="advisory"
-            variant="ghost"
-            className="mt-4 inline-block"
+            variant="small"
+            className="mt-5"
           >
             Conhecer a assessoria completa
           </WhatsAppLink>

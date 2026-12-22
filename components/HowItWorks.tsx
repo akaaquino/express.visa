@@ -112,7 +112,6 @@ export default function HowItWorks() {
                     />
                   ))}
                 </div>
-                <span className="etapas-numero">{active + 1}</span>
               </div>
             </div>
           </div>

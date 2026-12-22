@@ -63,7 +63,7 @@ export default function ExitIntent() {
           autoFocus
           onClick={() => setShow(false)}
           aria-label="Fechar"
-          className="absolute right-5 top-5 flex h-10 w-10 cursor-pointer items-center justify-center rounded-full text-ink transition-colors hover:bg-fog"
+          className="vidro !absolute right-5 top-5 flex h-10 w-10 cursor-pointer items-center justify-center rounded-full"
         >
           <X size={18} aria-hidden="true" />
         </button>

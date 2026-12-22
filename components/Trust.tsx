@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { trustProfile } from "@/config/site";
+import BotaoVidro from "./BotaoVidro";
 
 export default function Trust() {
   return (
@@ -24,14 +25,13 @@ export default function Trust() {
         <div className="max-w-[34rem] self-end md:pt-[12vw]">
           <p className="t-media text-balance">{trustProfile.role}.</p>
           <p className="t-corpo mt-7 text-muted">{trustProfile.bio}</p>
-          <a
+          <BotaoVidro
             href={trustProfile.instagramUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="elo mt-7 inline-block"
+            external
+            className="botao-menor mt-7"
           >
-            {trustProfile.instagramHandle} no Instagram
-          </a>
+            {`${trustProfile.instagramHandle} no Instagram`}
+          </BotaoVidro>
         </div>
       </div>
     </section>

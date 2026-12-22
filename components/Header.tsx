@@ -102,9 +102,9 @@ export default function Header() {
 
         <WhatsAppLink
           location="header"
-          variant="plain"
+          variant="primary"
           ctaName="Falar no WhatsApp"
-          className="elo hidden justify-self-end text-[0.9375rem] lg:block"
+          className="botao-menor -mr-[0.95rem] !hidden justify-self-end lg:!inline-flex"
         >
           Falar no WhatsApp
         </WhatsAppLink>
@@ -142,7 +142,7 @@ export default function Header() {
             </a>
           ))}
         </nav>
-        <WhatsAppLink location="header_mobile" variant="glass" className="w-full">
+        <WhatsAppLink location="header_mobile" className="w-full">
           Quero preencher meu DS-160
         </WhatsAppLink>
       </div>

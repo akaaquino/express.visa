@@ -120,7 +120,7 @@ export const destinations = [
 // ---------------------------------------------------------------------------
 export const heroVariants = {
   A: {
-    // Quebras de linha intencionais: as duas últimas atravessam a janela.
+    // Quebras de linha intencionais: uma linha por item.
     lines: ["Você responde", "em português.", "A gente preenche", "o DS-160."],
     subheadline:
       "O formulário do visto americano, preenchido por quem conhece cada campo e conferido por você antes do envio.",
